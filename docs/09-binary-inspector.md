@@ -2,7 +2,7 @@
 
 A file that is binary rather than text opens in the binary inspector: a hex view of its bytes, with a panel that reads the values under your cursor. DopusWorX decides a file is binary by looking at its content, not its name, so a binary with a text-like extension still opens here, and a text file with an unusual extension does not.
 
-The inspector is on by default. Turn **Enable the binary inspector** off in Settings, on the General tab under Binary, and the file already open switches straight away. You do not need to restart.
+The inspector is on by default. Turn **Enable the binary inspector** off in Settings, on the General tab under Binary, and the file already open switches straight away. You do not need to restart. If the inspector has unsaved byte edits, you are asked first. Cancel keeps the inspector, the edits and the setting as they were.
 
 On the inspector, and on the notice that a file contains null bytes, **View as text** shows the file as text. Null bytes appear as the symbol ␀. The checkbox **Always open .ext as text** remembers that extension. Those extensions are listed in Settings under **File types opened as text**. Clear that box and Apply to send them back to the inspector.
 
@@ -82,6 +82,8 @@ The inspector is read-only out of the box. Turn on **Allow binary editing** in S
 
 <div align="center"><img src="images/binary-editing.png" width="640" alt="The inspector in editing mode: the Edit toggle lit, the OVR chip showing overwrite mode, and already-changed bytes highlighted in the hex pane"></div>
 
-Unsaved byte edits live only in the inspector -- switching to View as text or opening another file discards them without asking (the file on disc is untouched); save with Ctrl+S first. Refreshing does prompt you before discarding.
+Unsaved byte edits live only in the inspector; the file on disc is untouched until you save. Anything that would leave the inspector asks first: View as text (from the right-click menu or the button above the bytes), turning **Enable the binary inspector** off, ticking Always open as text, and refreshing. Cancel keeps the inspector and your edits, and a setting you just changed goes back to what it was. If the file changes on disc, the conflict banner appears instead of a reload.
+
+Open another file and come back, or restart Directory Opus, and the byte edits are put back the same way unsaved text edits are, with the bullet in the title and a note in the status bar. They are kept as the changed bytes against the file's size and contents, not as a copy of the file. If the file changed on disc in the meantime they are not put back, because an offset into different bytes would land the edit in the wrong place; the status bar says so. With **Reload external changes** on, the disc version is always used, as for text.
 
 Editing raw bytes can corrupt a file that another program expects in a particular shape, so the editor stays off until you switch it on.

@@ -6,7 +6,7 @@ The viewer turns off the WebView2 browser menu on purpose, so the menu you see i
 
 ## The right-click menu
 
-<div align="center"><img src="images/context-menu.png" width="640" alt="The right-click menu in Reading mode, showing Copy, Set banner image, the Print submenu, View as hex, Select all, Zoom and Keyboard shortcuts"></div>
+<div align="center"><img src="images/context-menu.png" width="640" alt="The right-click menu in Reading mode, showing Copy, Set banner image, the Print submenu, View as hex, Select all, the Zoom to submenu, and Keyboard shortcuts"></div>
 
 The menu is built fresh on every right-click, so it only ever lists actions that apply to where you clicked. Two things decide what you get:
 
@@ -44,19 +44,29 @@ These are the items you can see, roughly top to bottom. Not all show at once.
   - On plain text or a selection, it offers **Inline math  $...$** and **Block math  $$...$$**, which wrap the selection (or drop an empty equation at the cursor).
   - With the cursor inside an existing `$...$` or `$$...$$` region, it offers the swaps instead: **Convert to inline** / **Convert to block**, and **Convert to LaTeX** / **Convert to AsciiMath** (labelled for whichever the equation is now). A fenced `am` block only offers the LaTeX / AsciiMath swap.
   - On a rendered equation, even in read-only Reading, you also get **Copy (LaTeX)** and **Copy (AsciiMath)**, which copy the equation in either notation regardless of how it was typed.
-- **Copy link address** and **Open link in browser.** Only when you right-click a link. **Copy link address** shows for any real address (web, mailto, tel, relative path) but not a bare in-page `#anchor`; it copies the raw href as written. **Open link in browser** only shows for real external http(s) links; it opens them in your default browser.
+- **Copy link address** and **Open link in browser.** Only when you right-click a link. **Copy link address** shows for any real address (web, mailto, tel) but not a bare in-page `#anchor`; it copies the raw href as written. **Open link in browser** only shows for real external http(s) links; it opens them in your default browser.
+- **Links to a file on your disc.** In Reading, Live, an embedded note or HTML page, and a PDF, right-clicking a link to a local file (a relative path, a drive path, a network share path, or a `file:///C:/...` link; in a PDF, not a share path) gives its own set in place of Copy link address:
+  - **Open in DopusWorX** shows the file in this pane, when DopusWorX can show that kind of file. Back returns to the note.
+  - **Open in new window** opens the file in a new viewer window, or a folder in a new Opus tab, the same as Ctrl+clicking the link.
+  - **Open with its program** opens an ordinary document with the program Windows has for it. Programs, scripts, shortcuts and disc images are never run this way.
+  - **Show in Opus** and **Show in a new Opus tab** show the file selected in its folder (a folder link opens the folder).
+  - **Copy path** copies the full Windows path; **Copy link text** copies the words of the link (not on a link in a PDF, which has none).
+
+  The menu opens straight away and then greys out anything that cannot work for that file: everything but the two copies when the file is not there, Open in DopusWorX for a kind it cannot show, Open with its program for a program or script. If an action still does not do what you asked, a short note at the foot of the pane says why, for example "Programs and scripts only show in their folder."
+
+  A wikilink gets the same set, in Reading and in Live, acting on the file the link is found to name (for `[[#Heading]]`, the note you are in). A wikilink whose target cannot be found keeps the set with everything greyed but **Copy link text**.
 - **Copy image address.** Only when you right-click an image. For a local image, copies the path back to something close to what you wrote in the document -- not the internal URL the viewer loads it through, which is useless outside the viewer. External http(s) and data: image addresses are copied unchanged.
 - **Print.** For any file with content, whatever view you are in. Clicking it prints the normal way; hovering it opens the two sheets. See [Printing](03-editing.md#printing).
   - **Print / Save as PDF...** The whole document, in the palette you are reading it in, or saved as a PDF through the print dialog. Whatever the file is, the whole of it prints, not the part on screen.
   - **Black and white...** The same document on a plain sheet with none of the palette on it. Rules, borders, ticks and underlines are all still drawn, and a code listing keeps its highlighting in weight and slope. **Ctrl+Shift+P** goes straight to it without the menu.
-- **Select all.** Always present. Selects the document text in the live surface.
-- **Zoom.** Always present. A submenu of fixed steps (50, 75, 90, 100, 125, 150, 175, 200 percent) plus **Reset zoom**. This zooms the document or source content. The HTML View zooms itself inside its own frame, so this does not drive that.
+- **Select all.** Present everywhere but a PDF. Selects the document text in the live surface.
+- **Zoom to.** Always present outside the HTML View (which zooms itself inside its own frame). It opens a submenu of fixed sizes, 50, 75, 90, 100, 125, 150, 175 and 200 percent, plus **Reset zoom**. In a PDF it also has **Fit width** and **Fit page** at the top. The `-` percent `+` control stays at the foot of the pane and is not repeated in the menu.
 - **Keyboard shortcuts…** Always present. Opens an overlay listing every shortcut, grouped by area. F1 opens the same guide in any mode; ? opens it in Reading. Close with Escape, the × button, or a backdrop click.
 
 #### How the menu shifts by mode
 
-- **Reading** is read-only. No Cut, Paste, Insert, Alignment or Go to line, and no Find / Replace menu item (find itself still works in Reading from the toolbar or Ctrl+F, searching the rendered page). You still get Copy (with the document-as forms), Copy link / image address on a link or image, Copy equation on a rendered equation, Set banner image, the two print commands, View as hex (when **Enable the binary inspector** is on), Select all, Zoom, and Keyboard shortcuts.
-- **Live** and **Source** are editable. The full editing set turns on: Cut (with a selection), Paste, the Insert and Alignment submenus (Markdown only), Find / Replace, Set banner image (Markdown), and the Math insert / convert actions (prose-like files). Go to line is on the Source menu only; in Live use Ctrl+G. Zoom, View as hex, and Keyboard shortcuts are present in every mode.
+- **Reading** is read-only. No Cut, Paste, Insert, Alignment or Go to line, and no Find / Replace menu item (find itself still works in Reading from the toolbar or Ctrl+F, searching the rendered page). You still get Copy (with the document-as forms), Copy link / image address on a link or image, Copy equation on a rendered equation, Set banner image, the two print commands, View as hex (when **Enable the binary inspector** is on), Select all, Zoom to, and Keyboard shortcuts.
+- **Live** and **Source** are editable. The full editing set turns on: Cut (with a selection), Paste, the Insert and Alignment submenus (Markdown only), Find / Replace, Set banner image (Markdown), and the Math insert / convert actions (prose-like files). Go to line is on the Source menu only; in Live use Ctrl+G. Zoom to, View as hex, and Keyboard shortcuts are present in every mode.
 
 <div align="center"><img src="images/context-menu-editing.png" width="640" alt="The right-click menu in Live mode with the Alignment submenu open, showing Cut, Paste, Insert and Find / Replace"></div>
 
@@ -65,6 +75,7 @@ These are the items you can see, roughly top to bottom. Not all show at once.
 - **Markdown** gets the full Copy submenu (Markdown / HTML / Rich text / Plain text, plus Table as CSV when you right-click a table), the Insert submenu (image, table, Table of Contents), the Alignment submenu, the Math actions, and the two print commands.
 - **Code and text** files get a simpler Copy (**Selection** and **Entire document**), plus Find / Replace and Go to line in their Source view (the minified/binary fallback view has neither, since no editor is mounted there), and the two print commands, which print the full syntax-highlighted listing from either view. No Insert. LaTeX / TeX source counts as prose-like for maths, so it gets the Math actions, but not Insert image (which writes Markdown image syntax).
 - **CSV / TSV** in the table view gets its own grid actions, below.
+- **PDFs** are read-only, so the menu is short: **Copy** (the selection, or **Entire document** for the text of every page), the link set on a link (above), **Print**, **View as hex** (when **Enable the binary inspector** is on), **Open with its program** for the PDF itself, **Open file location** in a separate viewer window, **Zoom to** with **Fit width** and **Fit page**, and **Keyboard shortcuts…**. There is no **Select all**: it would reach only the pages drawn so far, so **Entire document** is the way to take the whole file. On a web or mail link inside a PDF you get **Copy link address** and **Open link in browser**. See [11-pdf.md](11-pdf.md).
 - **Binary files** open in the hex inspector, which carries its own short menu: **Copy** (selection or whole file, as hex bytes or as text), **Find…**, **Go to offset…**, **View as text** to leave the inspector for the normal text view, and **Select all**. With binary editing enabled in settings, the menu also shows **Edit bytes** (or **Stop editing** when editing is active); **Delete** appears while editing mode is on; **Save** appears whenever the file has unsaved changes. No Zoom entry. Any other open file also gets a **View as hex** item in its right-click menu, as long as **Enable the binary inspector** is on (it is by default) -- so you can inspect the raw bytes of a Markdown document, a CSV, or any other file on demand. See [09-binary-inspector.md](09-binary-inspector.md).
 
 ### CSV and TSV table view
@@ -86,7 +97,7 @@ Open a CSV or TSV and Reading mode shows it as a sortable, editable grid. Right-
   Right-click a header cell and **Row above**, **Row below**, and **Delete row** are left out, since no body row is selected there; Column left, Column right, Add rows..., Add columns..., Delete column, and the sort actions still appear.
 - **Delete row** and **Delete column**, on the clicked cell's row and column. The grid keeps at least one row and one column.
 - **Sort by this column** submenu: **Ascending**, **Descending**, **Clear sort**. Sorting is view-only, so the saved file keeps its original row order.
-- Below the grid actions you still get **Print**, holding **Print / Save as PDF...** and **Black and white...** (both print the entire table, carrying the current filter and sort, with the headings repeated on each sheet), **View as hex** (when **Enable the binary inspector** is on), **Select all** (which here selects every grid cell, ready to copy, rather than the page text), **Zoom**, and **Keyboard shortcuts…**.
+- Below the grid actions you still get **Print**, holding **Print / Save as PDF...** and **Black and white...** (both print the entire table, carrying the current filter and sort, with the headings repeated on each sheet), **View as hex** (when **Enable the binary inspector** is on), **Select all** (which here selects every grid cell, ready to copy, rather than the page text), **Zoom to**, and **Keyboard shortcuts…**.
 
 The grid has more on board than the right-click menu shows. The bar above it has a live row filter, a delimiter override (auto, comma, semicolon, tab, pipe), and Header / Wrap / Freeze toggles. In the grid itself you can double-click a cell to edit it, drag column and row edges to resize, click a header to cycle its sort, and use the hover + / x controls in the gutter and above each column to add or remove rows and columns. To copy, use the Copy item on the right-click menu (the focused cell or the selected block). To insert a row, use the + control in the gutter or the right-click menu.
 
@@ -96,7 +107,7 @@ The menu works from the keyboard as well as the mouse. However you open it, the 
 
 - **Up** and **Down** move between items.
 - **Home** and **End** jump to the first and last item.
-- **Enter** or **Space** runs the item under focus. On a submenu parent, such as Copy or Zoom, it opens the submenu instead and moves to its first entry.
+- **Enter** or **Space** runs the item under focus. On a submenu parent, such as Copy or Zoom to, it opens the submenu instead and moves to its first entry.
 - **Right** opens the submenu under focus; **Left** steps back out to its parent.
 - **Escape** or **Tab** closes the menu.
 
@@ -130,3 +141,5 @@ The Save control at the top is a split button: the disk icon on the left is **Sa
 - **Black and white...** Under the same Print entry. The same document on a plain sheet with none of the palette on it. Also offered for any kind with content.
 
 So the export entry you see depends on the file: a Markdown document shows **Export as HTML**, a code or text file shows **Export as Plain text**, and the two print commands are there for both. The two export entries never show together.
+
+A book or a PDF is read-only, so the Save button itself is hidden, a printer stands in for the caret, and the menu holds only the two print entries. For a PDF both print the pages as they are in the file; see [Printing](11-pdf.md#printing).

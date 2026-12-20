@@ -17,11 +17,13 @@ extension-first:
 
 - the Markdown extensions become kind `markdown`
 - `.html`, `.htm` become kind `html`; `.xhtml` is also mapped to the `html` kind if it is handled (it is not in the default handled set -- add it as a custom type in the File types panel to activate it)
+- `.epub` becomes kind `epub`
+- `.pdf` becomes kind `pdf`
 - anything else in the handled set becomes kind `code`
 - a file with no extension falls back to `markdown`
 
 The kind is sent to the web layer on the load message. The web layer then
-refines it in two ways.
+refines it in three ways.
 
 First, your own choice wins. If you have set an extension to Markdown, HTML, CSV
 or Binary in **Settings > File types**, that choice decides the view. So mapping
@@ -35,9 +37,20 @@ close and reopen it.
 Second, if nothing above applies and the path ends in `.csv` or `.tsv`, the kind
 becomes `csv` so the file opens as the grid rather than as code.
 
+Third, a path ending in `.epub` becomes kind `epub` and opens in the book view,
+and a path ending in `.pdf` becomes kind `pdf` and opens in the PDF view.
+The plugin already tags both on the load message, but the web layer also
+carries the rule so an older plugin's `code` tag is corrected on arrival. A
+book is a ZIP underneath and a PDF is mostly compressed data, so the plugin
+flags both binary at the same time; the rule wins over the binary flag so each
+opens in its own view, not as a hex dump. It also comes before your own choice,
+so a pick saved for `.epub` or `.pdf` by an older build is ignored. Neither view is offered in the
+per-row Grammar dropdown, so no other extension can be mapped to them.
+
 Each kind resolves to a **format module** in the web layer's format registry.
-The registry currently holds five modules: `markdown`, `code`, `html`, `csv` and
-`binary` (the hex inspector). The module decides which view modes the toolbar offers, what their labels
+The registry currently holds seven modules: `markdown`, `code`, `html`, `csv`,
+`binary` (the hex inspector), `epub` (the book view) and `pdf` (the PDF view).
+See [11-pdf.md](11-pdf.md) for the PDF view. The module decides which view modes the toolbar offers, what their labels
 are, how the read-only view renders, and which editor (if any) the editable
 modes mount. An unknown kind falls back to the Markdown module.
 
@@ -51,6 +64,8 @@ they open into.
 | Markdown | `.md` `.markdown` `.mdown` `.mkd` `.mkdn` `.mdwn` |
 | HTML | `.html` `.htm` (the MIME and Source highlighter also recognise `.xhtml`) |
 | CSV / TSV grid | `.csv` `.tsv` |
+| E-book | `.epub` |
+| PDF | `.pdf`, not claimed until you turn it on in the File types panel ([11-pdf.md](11-pdf.md)) |
 | Binary (hex inspector) | `.bin` `.dat` `.exe` `.dll` `.so` `.dylib` `.o` `.obj` `.sys` `.class` `.pyc` `.wasm` `.img` `.iso` `.db` `.ttf` `.otf` |
 | Source code | everything in the language table below, plus `.json` `.xml` `.txt` `.log` |
 
@@ -82,6 +97,20 @@ Rendering runs Markdown through markdown-it with task lists, footnotes,
 definition lists, abbreviations, marks, subscript / superscript, inline and
 display maths (`$...$` / `$$...$$`), and Obsidian-style wikilinks and embeds.
 Output is sanitised with a strict allowlist before it reaches the page.
+
+Inside that allowlist a document may use the HTML people usually type by
+hand: inline `style` (one declaration at a time, with anything that could
+fetch, cover the viewer's chrome or change behaviour filtered out), inline
+SVG (shapes, paths, text, gradients and clip paths; no `foreignObject`, no
+script, external references refused), `<video>`, `<audio>`, `<picture>`,
+`<source>` and `<track>` (shown with controls, `preload="none"`, autoplay
+stripped, remote URLs gated through Allow remote images), `<button>` and
+`<label>` as inert elements, `<dialog>` as an inline box, MathML
+presentation, and image maps with the same link handling as a plain `<a>`.
+A link to a local file opens in DopusWorX if DopusWorX can show it. Otherwise
+an ordinary document opens in its own program, and anything else (a program,
+a script, a shortcut) is shown selected in its folder in Opus. See
+[Opening links](03-editing.md#opening-links) for the details.
 
 A YAML frontmatter block at the top of a file (a `---` fence, `key: value` lines,
 closing `---`) is recognised and kept out of the rendered document. Reading hides
@@ -254,7 +283,9 @@ HTML files have two modes:
   from the file's folder. Unsaved edits render the live buffer with an injected
   base URL so relative resources still resolve. The sandbox runs scripts in an
   opaque origin with no access to DopusWorX, your profile, cookies or storage,
-  and blocks top navigation, popups and form submission.
+  and blocks top navigation, popups and form submission. A web or mail link in
+  the page opens in your browser or mail program when you click it, one address
+  per click; the page's own scripts cannot open anything by themselves.
 - **Source** is the raw markup in a highlighted, editable editor.
 
 Click Source a second time for a **split**: Source on the left, the rendered
@@ -305,7 +336,10 @@ checkboxes:
   in the DopusWorX windowed viewer (no registry change).
 - **Explorer** - DOpus, plus a Windows association so double-clicking the file in
   Windows Explorer opens DopusWorX even when Directory Opus is closed. This writes
-  Windows Explorer associations and changes the system registry.
+  Windows Explorer associations and changes the system registry. Windows can keep
+  its own app for some types (it protects PDF); Settings names them the next time
+  you open it after the restart, with a button that opens Windows Default apps so
+  you can pick DopusWorX there.
 
 The three columns nest: Pane < DOpus < Explorer. Ticking a higher tier ticks the
 ones below it, and unticking a lower tier clears the ones above it. Header
@@ -327,7 +361,8 @@ notes in `.txt` files and want them rendered.
 
 The Binary row is an exception -- it shows an inert **hex** marker rather than a
 picker, because binary files have no syntax grammar and open directly in the hex
-inspector. A grammar change is saved with the normal Apply (it does not need
+inspector. The E-book and PDF rows show a `book` and a `pdf` marker the same
+way, since each opens in its own view. A grammar change is saved with the normal Apply (it does not need
 Apply file associations) and takes effect on an already-open file immediately,
 and a single "reset all" link puts every row back to its default.
 
@@ -397,17 +432,33 @@ The handled-extension list lives in `settings.json` under `fileAssociations`. Fo
 `;`-separated keys hold the extension lists - `handledExts`, `dblClickOpusExts`,
 `dblClickWinExts` and `customExts` - and a fifth key, `langOverrides`, carries the
 Highlight Grammar mappings. When the four extension-list keys are empty the
-settings panel seeds every type with the Pane column ticked. The DOpus column (in-Opus double-click) is also
+settings panel seeds every type with the Pane column ticked, except PDF, which
+starts off. The DOpus column (in-Opus double-click) is also
 ticked by default for every type that cannot execute on double-click -- so scripts
 (`.bat`, `.cmd`, `.ps1`, `.py`, `.rb`, `.pl`, `.js`, `.vbs`, `.ahk`),
-MATLAB/Mathematica files (`.m`, `.nb`, `.wl`, `.wls`), and binary types all
-default to Pane preview only, while document types (Markdown, HTML, CSV, JSON,
-source code) get both Pane and DOpus ticked. Until you press Apply file
+MATLAB/Mathematica files (`.m`, `.nb`, `.wl`, `.wls`), e-books (`.epub`), and
+binary types all default to Pane preview only, while document types (Markdown,
+HTML, CSV, JSON, source code) get both Pane and DOpus ticked. E-books sit with
+the Pane-only group so a double-click stays with whatever reader is already
+set up for them. PDF starts with both Pane and DOpus off, on a fresh install
+and on an upgrade alike, because ticking Pane takes over the PDF preview Opus
+already gives you; once you tick Pane, DOpus still stays off unless you tick
+it as well, so a double-click keeps your PDF reader. See
+[11-pdf.md](11-pdf.md#turning-pdfs-on). Until you press Apply file
 associations, the native C++ viewer falls back to a smaller compiled-in default
 set: most of the Handled extensions table, but none of the Binary types and not
 the rarer source extensions (`.hh`, `.pm`, and the MATLAB/Mathematica group).
 Pressing the button writes your real choices into these keys, and the viewer
-follows them from then on.
+follows them from then on. On an install whose saved settings carry the record of which types the
+panel has already offered, a type added by a later version (such as
+`.epub` once EPUB support is added) is merged into the pane's handled
+list the next time Directory Opus loads the plugin, so a book previews
+without a visit to Settings. PDF is never merged this way; it waits for you to
+turn it on. On an install whose saved settings predate
+that record, nothing is merged: the type takes effect only once you tick
+**Pane** on its row and press **Apply file associations**. Opus and
+Explorer double-click handlers always need a tick on the DOpus or
+Explorer column and a press of **Apply file associations**.
 
 ### The Description column in Directory Opus
 

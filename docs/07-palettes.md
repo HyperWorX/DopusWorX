@@ -201,8 +201,9 @@ A few related controls sit alongside the palette picker:
   you can set your own (double-click a grip to reset), and **Fill** goes edge to
   edge with the background carried up behind the toolbar. A flexible width is
   stored as a proportion of the pane rather than a pixel count, so a width set in
-  a narrow pane comes out sensibly in a wide standalone window, and it is damped
-  above about 900px so a big screen keeps widening the page but slowly.
+  a narrow pane comes out sensibly in a wide standalone window, and the default
+  is damped above about 900px so a big screen widens the page but slowly. A drag
+  can still take the page almost to the window edge.
 - **Corner radius**, next to Page width, sets how far the page card corners are
   rounded, from 0 for square up to 24. It also rounds the panels, menus and
   popups that match the card, so the whole viewer shares one corner. The default

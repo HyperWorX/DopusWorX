@@ -347,11 +347,11 @@ The picked image is a web URL, so it needs a connection to load the first time; 
 
 DopusWorX reads Obsidian's double-bracket references:
 
-- **`[[note]]`** is a wikilink. `[[note|shown text]]` changes the display text, and `[[#Heading]]` links to a heading in the same document - click it to scroll there. A link into another document renders as a styled reference but is not followed.
+- **`[[note]]`** is a wikilink. `[[note|shown text]]` changes the display text, and `[[#Heading]]` links to a heading in the same document - click it to scroll there. A link to another note or file, such as `[[Meeting notes]]`, `[[Meeting notes#Actions]]` or `[[budget.xlsx]]`, opens the same way as any other link (see [Opening links](#opening-links)); with a `#section` the note opens at that heading. A wikilink whose target cannot be found stays a plain styled reference and does nothing.
 - **`![[note]]`** embeds (transcludes) another note's content into the document in Reading mode, and `![[note#Section]]` embeds just that section. An embed that cannot be resolved says why in place - a file that cannot be read, a section not found, or a circular embed - rather than breaking the page.
 - **`![[image.png]]`** embeds an image. Add a size after a pipe: `![[image.png|240]]` for a width, `![[image.png|240x180]]` for width and height.
 
-In Live mode wikilinks render as styled references and note embeds show as compact chips; put the cursor on one and the raw source comes back for editing.
+In Live mode wikilinks render as styled references and note embeds show as compact chips; put the cursor on one and the raw source comes back for editing. A wikilink opens in Live on the same gestures as a link.
 
 ## Footnotes
 
@@ -437,9 +437,10 @@ between prints, so the two commands can be used in any order and each one gives 
 every time.
 
 That is a command rather than a tick box because the print dialog's own Black and white setting
-cannot reach it. That setting greys out the finished page after we have handed it over, so on a dark
-theme it gives you a grey sheet with pale text rather than a clean one. Use it if you want a
-greyscale of what you see; use Black and white under Print if you want plain paper.
+cannot reach it. That setting greys out the finished page after we have handed it over, so on a
+dark theme it gives you a grey sheet with pale text rather than a clean one, and Save as PDF does
+not have it at all. Use it if you want a greyscale of what you see; use Black and white under Print
+if you want plain paper.
 
 One kind is deliberately not printed in the palette: a rendered HTML file. That is somebody else's
 document with its own styling, shown in a frame the palette never touches, and its colours were
@@ -455,9 +456,12 @@ capped, and the sheet says so.
 
 Printing never changes what is on screen. You can print from any view and come back to it as it was.
 
-Three things in the print dialog itself are worth knowing, because they are the dialog's and not
+Four things in the print dialog itself are worth knowing, because they are the dialog's and not
 ours:
 
+- **Printer.** Pick *Save as PDF* to keep links clickable, including a link whose text is an inline
+  equation. *Microsoft Print to PDF* makes a PDF with no links in it at all, and the dialog may
+  already have it selected if it is set as the Windows default.
 - **Margins.** DopusWorX asks for a 12mm top and bottom and 10mm sides, with the coloured page
   carrying its own inset inside that. The paper margin only applies on *Default*; pick anything else
   and the dialog uses its own inset instead. *None* runs the coloured page to the edge of the paper.
@@ -466,8 +470,8 @@ ours:
   the sheet is a fill at all, so ticking it adds nothing and leaving it off takes nothing away. It is
   listed because it is the setting people reach for when a printed page comes out missing something,
   and with DopusWorX it is not the one.
-- **Headers and footers.** The date and URL some printers add along the top and bottom. Untick it
-  for a clean sheet.
+- **Headers and footers.** The date, title, URL and page numbers the dialog adds along the top and
+  bottom. Untick it for a clean sheet.
 
 Your original file's encoding and line endings are preserved on save. A file with mixed line endings keeps them line by line; a uniform file keeps its convention.
 
@@ -537,7 +541,9 @@ Under the **Toolbar colours** sub-heading at the foot of the Toolbars section si
 
 ### Zoom
 
-Hold **Ctrl and scroll the mouse wheel** to zoom the document in or out, from 50% to 300%. A small pill shows the level as you go. Reading and Live share one level, so switching between them keeps the size you set. Source keeps its own, since code rarely wants the size prose does. Opening a different file resets to 100%. A trackpad pinch zooms too, with the toolbars staying pinned at their normal size while the document scales behind them.
+Hold **Ctrl+mouse wheel** to zoom the document in or out, from 50% to 300%, or press **Ctrl+plus** and **Ctrl+minus** (on the number pad too) to step along the same stops as the corner control, and **Ctrl+0** to go back to 100%. A small pill shows the level as you go. Reading and Live share one level, so switching between them keeps the size you set. Source keeps its own, since code rarely wants the size prose does. Opening a different file resets to 100%. A trackpad pinch zooms too, with the toolbars staying pinned at their normal size while the document scales behind them.
+
+Once the level is off 100%, a small `-` percent `+` control appears in the bottom-right corner of the pane: click `-` or `+` to step along a ladder of round stops (50, 67, 75, 80, 90, 100, 110, 125, 150, 175, 200, 250, 300), and the percent to reset to 100%. The control dims after a couple of seconds with no pointer over it and comes back to full on hover. It does not drive the HTML View, which zooms itself inside its own frame, and does not print. The right-click menu does not repeat the `-` and `+`. Its Zoom to submenu jumps straight to 50, 75, 90, 100, 125, 150, 175 or 200 percent, with Reset zoom under them.
 
 ### Wrapping long lines in code
 
@@ -588,6 +594,25 @@ To force a line break within a paragraph while the setting is off, end the line 
 
 Select two or more characters and every other occurrence of that text is softly tinted in all three modes - Reading, Live and Source - so you can see where a word or phrase appears without running a search. The highlight is capped at 100 matches so large documents are not washed out. Turn it on or off with **Highlight matching text** in Settings, on the Markdown tab under Document (on by default).
 
+### Opening links
+
+There are three ways to open a link:
+
+- **Click** a link in Reading, or in an embedded note or page, to open it here. A note, or any file DopusWorX can show, replaces the one on screen and opens the way it would from Opus: in its remembered view, or else your default view from Settings. Back (the mouse back button, or Ctrl+Alt+Left) returns to the note you came from, in the view and at the place you left it.
+- **Ctrl+click** a link, in any view, to open it in a new window: a file opens in a new viewer window and a folder in a new Opus tab, and the note you are reading stays where it is.
+- In **Live**, a plain click puts the caret in the link so you can edit it. To have a plain click open links in Live as well, set **In Live, a click on a link** to "Opens it" in Settings, on the Markdown tab under Document. A link to a heading in the note, such as `[Results](#results)`, then goes to that heading, as in Reading. Ctrl+click opens in a new window either way.
+
+What opening a link to a file does:
+
+- A web address always opens in your browser, whichever way you click it. A mail or phone link opens your mail or phone program. Either only opens when you click it.
+- A link to a file on your disc, such as `[report](report.pdf)` or `[notes](C:/Work/notes.txt)`, opens in DopusWorX when DopusWorX can show that kind of file. Otherwise an ordinary document opens with its own program. Anything else, such as a program, a script, a shortcut or a disc image, is never run: it is shown selected in its folder in a new Opus tab, and a short note says why.
+- A relative link can go up a folder with `../`, as in `[plan](../plans/plan.pdf)`. One that would climb above the drive, or off the network share the note is on, opens nothing, and a short note says it is not a path to a file.
+- A link to a file on a network share, such as `[sheet](//server/team/sheet.xlsx)`, opens only when the document is on that same share. A link to any other share is not opened, and a short note says so.
+- A wikilink, such as `[[other note]]` or `[[other note#Section]]`, is found the way Obsidian finds it, from the note's folder and the folders above it, and then opens like any other link. With a section, the note opens at that heading. One whose target cannot be found does nothing, and one that names the note you are in (`[[note]]` or `[[note.md]]` from note.md) never reloads it: with a section it scrolls there, without one it does nothing. `[[note.csv]]` beside it names the other file and opens that.
+- A relative link, a picture, a wikilink or an embed inside an embedded note or HTML page is read from that file's own folder, not the outer note's, so a note embedded from a subfolder shows its pictures and its links go where its author meant. This holds however deep the embeds go. An embed that leads back to a note it already sits in, the one on screen included, stops there with a short note.
+
+Right-click a link to a file, or a wikilink, for more: **Open in DopusWorX**, **Open in new window**, **Open with its program**, **Show in Opus**, **Show in a new Opus tab**, **Copy path** and **Copy link text**. An entry that cannot work for that file is greyed: a file that is not there, a kind DopusWorX cannot show, or a program that may not be opened. A wikilink's entries act on the file it is found to name; one whose target cannot be found keeps them all greyed but Copy link text. See [06-context-menus.md](06-context-menus.md).
+
 ### Ctrl+click to open a URL
 
 In a Source editor (markdown Source or code Source), hold **Ctrl** (Cmd on Mac) and click a web address to open it in your browser. A plain click still places the cursor. Only `http` and `https` addresses open; `file://` links stay blocked.
@@ -635,4 +660,5 @@ Several appearance options for Source editors and rendered code blocks live in S
 | **Ctrl+Alt+Left / Ctrl+Alt+Right** | Back / forward through the files this viewer has shown (mouse back/forward buttons work too) |
 | **F11** | Toggle full screen (standalone viewer window) |
 | **F1** | Open the keyboard shortcut guide (any mode; `?` also works in Reading) |
-| **Ctrl+mouse wheel** | Zoom |
+| **Ctrl+mouse wheel**, **Ctrl+plus / Ctrl+minus** | Zoom |
+| **Ctrl+0** | Zoom back to 100% |

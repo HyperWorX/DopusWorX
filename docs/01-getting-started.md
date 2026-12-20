@@ -84,6 +84,20 @@ Simplified Chinese copy of Windows and English otherwise. The two flags at the
 top right of the Settings header are a shortcut for the same setting; a click
 sets the language and applies on the spot, no restart.
 
+## Cloud storage files
+
+A file in cloud storage such as OneDrive or Google Drive can sit as "online-only"
+rather than downloaded. From Opus 13.18 the viewer pane by default no longer
+downloads an online-only file. It shows the shell's icon or thumbnail in place of
+the contents, so the file does not reach DopusWorX while it is online-only.
+
+Turn on **Preferences > Viewer > Viewer Pane > Allow download of files from cloud
+storage** in Opus. With that option on, the viewer pane downloads the file before
+showing it, so it can reach DopusWorX.
+
+If the file comes down and the pane still shows the icon, select another file and
+then this one again.
+
 ## More
 
 - [File types and views](02-file-types.md) - what each kind of file does.
@@ -94,3 +108,5 @@ sets the language and applies on the spot, no restart.
 - [Context menus](06-context-menus.md) - the right-click menus, by mouse, keyboard or touch, and the Save menu.
 - [Palettes](07-palettes.md) - the built-in palettes and the Appearance settings.
 - [Binary inspector](09-binary-inspector.md) - the hex view, the data inspector and the opt-in byte editor.
+- [E-books](10-ebooks.md) - the EPUB book view, title page, contents and chapter pill.
+- [PDFs](11-pdf.md) - turning the PDF view on, the page pill, find, links, page colour and printing.
