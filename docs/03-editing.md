@@ -8,8 +8,8 @@ A file opens in one of three modes, picked from the buttons at the left of the t
 
 | Mode | What it is for |
 |---|---|
-| **Reading** | A clean, rendered, read-only view. This is what the document looks like finished. Task checkboxes are still clickable here, and ticking one writes `[ ]` to `[x]` back to the source line - including checkboxes inside table cells and inside blockquotes. **Alt+double-click** any text to drop into Live with the cursor on that word; a plain double-click still just selects. |
-| **Live** | An editor that looks like the rendered output as you type, the way Obsidian's Live Preview works. Click into a line and the raw markdown markers for that line appear so you can change them; click away and the line renders again. Clicking a word inside a rendered block, such as a table cell, a quote or a code line, puts the cursor on that exact word when the block opens for editing, not at the start of the block. Typographic ("curly") apostrophes render in Live exactly as they do in Reading - click into the word and the straight source character comes back under the caret for editing. Task checkboxes are live here too: clicking one toggles the `[ ]` / `[x]` in the source line, including checkboxes in table cells. |
+| **Reading** | A clean, rendered, read-only view. This is what the document looks like finished. Task checkboxes are still clickable here, and ticking one writes `[ ]` to `[x]` back to the source line, including checkboxes inside table cells and inside blockquotes. **Alt+double-click** any text to drop into Live with the cursor on that word; a plain double-click still just selects. |
+| **Live** | An editor that looks like the rendered output as you type, the way Obsidian's Live Preview works. Click into a line and the raw markdown markers for that line appear so you can change them; click away and the line renders again. Clicking a word inside a rendered block, such as a table cell, a quote or a code line, puts the cursor on that exact word when the block opens for editing, not at the start of the block. Typographic ("curly") apostrophes render in Live exactly as they do in Reading; click into the word and the straight source character comes back under the caret for editing. Task checkboxes are live here too: clicking one toggles the `[ ]` / `[x]` in the source line, including checkboxes in table cells. |
 | **Source** | A plain-text editor showing the raw markdown (or raw code) with syntax highlighting and nothing hidden. The power-user surface. |
 
 Click **Reading**, **Live** or **Source** in the toolbar to switch between the modes. Not every file kind offers all three. Code and text files always open as an editable Source view; markdown gives you all three. Switching modes keeps your place: the view stays where you were, and your cursor position and any active selection survive the round trip, even through Reading. If you scroll around while in Reading, your new scroll position is what you come back to, and the cursor restores without jumping the view to it.
@@ -44,7 +44,7 @@ While the split is open:
 In Live and Source you can fold a markdown heading's whole section down to the next heading of the same or a higher level, so you can collapse the parts you are not working on.
 
 - **Source** marks a foldable line on the line itself, next to the code, the way Notepad++ does, rather than in a column of its own. The marker is three short rules with an arrow beside them, faint until you move the pointer onto the line and brighter still on the marker. Click it to fold or unfold; the arrow turns over as it goes. A folded marker stays visible whether you are pointing at it or not, since it is the only thing telling you the lines below are collapsed.
-- **Live** has no gutter at all, so it folds from the heading itself. Hover an H1, H2 or H3 and a small accent chevron appears in the left margin beside it. Click the chevron to fold or unfold; it rotates to show the state and stays clickable while folded, so you can open the section back up. A folded section collapses to accent-coloured **...** dots after the heading - click the dots to unfold.
+- **Live** has no gutter at all, so it folds from the heading itself. Hover an H1, H2 or H3 and a small accent chevron appears in the left margin beside it. Click the chevron to fold or unfold; it rotates to show the state and stays clickable while folded, so you can open the section back up. A folded section collapses to accent-coloured **...** dots after the heading; click the dots to unfold.
 
 The Source marker sits at its line's indent, so it steps in with the code rather than lining up in one column. Where it lands on the indentation it hides the whitespace dots underneath it, and the rest of that line's indentation fades back as the marker comes up, so the two never fight for the same space.
 
@@ -97,7 +97,7 @@ left alone. Selecting nothing and clicking inside a paragraph marks that
 paragraph, wherever the cursor sits in it.
 
 The exception is a list you are already building. If the selection already
-contains markers - `- a` on one line and a bare `b` on the next - each line is
+contains markers (`- a` on one line and a bare `b` on the next), each line is
 treated as its own item, because that is a half-made list rather than a wrapped
 paragraph.
 
@@ -106,7 +106,7 @@ the indent and the number. Press it again on the empty item and the marker goes,
 leaving a plain line, the way a word processor ends a list. On a nested item the
 first press steps back out to the outer list.
 
-**Tab** indents the current line and **Shift+Tab** outdents it, two spaces at a time. This works on any line in the editor, not just list lines - the same two-space step as the indent buttons below.
+**Tab** indents the current line and **Shift+Tab** outdents it, two spaces at a time. This works on any line in the editor, not just list lines, the same two-space step as the indent buttons below.
 
 The vertical gap between list items is adjustable: **List item spacing** in
 Settings, under Body text, one value that Reading and Live follow identically.
@@ -141,7 +141,7 @@ Live alike, so a centred call-out looks the same whichever mode you are in.
 | **Insert image** | opens the image popup (below) |
 | **Insert table** | opens the table size grid (below) |
 
-A `---` on its own line renders as a horizontal rule divider. Its appearance - solid, gradient fade, centre fade, dotted, dashed, double line, or three centred diamonds - is controlled by the **Horizontal rule style** setting in Settings > Appearance > Lines, along with separate colour and thickness controls. See [07-palettes.md](07-palettes.md) for the full Appearance tab.
+A `---` on its own line renders as a horizontal rule divider. Its appearance (solid, gradient fade, centre fade, dotted, dashed, double line, or three centred diamonds) is controlled by the **Horizontal rule style** setting in Settings > Appearance > Lines, along with separate colour and thickness controls. See [07-palettes.md](07-palettes.md) for the full Appearance tab.
 
 ## The code-editing toolbar
 
@@ -229,7 +229,7 @@ Two things worth knowing:
 
 When a document references a local image, DopusWorX looks for it in this order:
 
-1. **Beside the document**, by the relative path written in the markdown. This is where Embed a copy puts things, and it is the most portable: move the document and its folder together and the images come along.
+1. **Beside the document**, by the relative path written in the markdown. This is where Embed a copy puts things, and it is the most portable: move the document and its folder together and the images come along. A path may go up a folder with `../`, as in `![chart](../shared/chart.png)`, to anywhere on the same drive or network share. It never reaches into the Windows folder, and reaches into Program Files, ProgramData or AppData only from a document that is itself inside that folder.
 2. **In your image search folders**, if it was not found beside the document. The **Also look for images in** setting (Settings, default `attachments`) names extra folders to check, separated by `;`. Each entry is relative to the document folder, such as `attachments` or `../assets`, and absolute paths such as `D:\vault\attachments` work too. Each folder is tried with the image's full relative path first, then with its bare filename, which is how Obsidian resolves its uniquely-named pasted images.
 3. **At its absolute path**, for an image linked in place (or any document that already stores a `C:\...` path). These keep working across restarts: opening a document re-establishes which outside folders its own images live in, so a linked image does not go blank after you reopen the file or restart Directory Opus.
 
@@ -237,7 +237,7 @@ For safety, the viewer only ever serves images from folders your open document p
 
 ## Inserting a table
 
-The table button (in the formatting toolbar) opens a small popup. Move the pointer over the grid to pick a size, up to 10 columns by 10 rows, with the current choice shown as "N × M". The **Rows** stepper accepts 1-100 and the **Columns** stepper accepts 1-30, so you can build tables much larger than the grid. The **Position** control (Left / Centre / Right) sets where the table sits on the page; Centre and Right write a `dwx-table` directive above the table (see [Table options](#table-options) below). The **Headers** section has two toggles: **Row** is on by default and renders the first row as a shaded header - uncheck it to render that row as a plain data row instead; **Column** shades the first column like a row-label header. Both use the same `dwx-table` directive as Position. Click to drop a markdown table at the cursor: the cursor lands in the first cell ready to fill in. Click outside the popup, or press Escape, to close it without inserting.
+The table button (in the formatting toolbar) opens a small popup. Move the pointer over the grid to pick a size, up to 10 columns by 10 rows, with the current choice shown as "N × M". The **Rows** stepper accepts 1-100 and the **Columns** stepper accepts 1-30, so you can build tables much larger than the grid. The **Position** control (Left / Centre / Right) sets where the table sits on the page; Centre and Right write a `dwx-table` directive above the table (see [Table options](#table-options) below). The **Headers** section has two toggles: **Row** is on by default and renders the first row as a shaded header; uncheck it to render that row as a plain data row instead; **Column** shades the first column like a row-label header. Both use the same `dwx-table` directive as Position. Click to drop a markdown table at the cursor: the cursor lands in the first cell ready to fill in. Click outside the popup, or press Escape, to close it without inserting.
 
 <div align="center"><img src="images/table-insert.png" width="460" alt="The Insert table popup: a hover size grid on the left (a 3 by 3 selection lit), with Rows and Columns steppers, a Position control and Header row / column toggles on the right"></div>
 
@@ -318,7 +318,7 @@ The list covers the whole file however long it is. A document too big to read th
 A markdown file can open with a YAML frontmatter block: a `---` fence, some `key: value` lines, then a closing `---`, before any content. DopusWorX recognises it and keeps it out of the rendered document, rather than showing the `---` as a horizontal rule and the keys as stray text.
 
 - **Reading** hides the block.
-- **Live** shows the block as faint, dimmed YAML you can click into and edit directly - unless the file has a `banner:` key, in which case the banner image stands in for the block until you click it (see below).
+- **Live** shows the block as faint, dimmed YAML you can click into and edit directly, unless the file has a `banner:` key, in which case the banner image stands in for the block until you click it (see below).
 - **Source** shows the frontmatter as written.
 
 One key is special: **`banner:`** takes an image path or URL and renders that image as a banner strip across the top of the document, above the first heading, in Reading and Live. It resolves local paths the same way inline images do (see [How local images are found](#how-local-images-are-found)).
@@ -347,8 +347,10 @@ The picked image is a web URL, so it needs a connection to load the first time; 
 
 DopusWorX reads Obsidian's double-bracket references:
 
-- **`[[note]]`** is a wikilink. `[[note|shown text]]` changes the display text, and `[[#Heading]]` links to a heading in the same document - click it to scroll there. A link to another note or file, such as `[[Meeting notes]]`, `[[Meeting notes#Actions]]` or `[[budget.xlsx]]`, opens the same way as any other link (see [Opening links](#opening-links)); with a `#section` the note opens at that heading. A wikilink whose target cannot be found stays a plain styled reference and does nothing.
-- **`![[note]]`** embeds (transcludes) another note's content into the document in Reading mode, and `![[note#Section]]` embeds just that section. An embed that cannot be resolved says why in place - a file that cannot be read, a section not found, or a circular embed - rather than breaking the page.
+- **`[[note]]`** is a wikilink. `[[note|shown text]]` changes the display text, and `[[#Heading]]` links to a heading in the same document; click it to scroll there. A link to another note or file, such as `[[Meeting notes]]`, `[[Meeting notes#Actions]]` or `[[budget.xlsx]]`, opens the same way as any other link (see [Opening links](#opening-links)); with a `#section` the note opens at that heading. A wikilink whose target cannot be found stays a plain styled reference and does nothing.
+- **`![[note]]`** embeds (transcludes) another note's content into the document in Reading mode, and `![[note#Section]]` embeds just that section. An embed that cannot be resolved says why in place (a file that cannot be read, a section not found, or a circular embed) rather than breaking the page.
+- An embed can also reach outside the note's own folder: with `../`, as in `![[../shared/summary]]`, or by a name found in a folder further up. Outside its own folder it stays on the same drive or network share, never reaches into the Windows folder, and reaches into Program Files, ProgramData or AppData only from a note inside that folder. In a folder whose name starts with a dot, such as `.git`, it takes only a picture. And it takes only what an embed can show: a note or another file DopusWorX shows as text, a picture, or a PDF card, never a book.
+- A file kept in the cloud and not on this PC yet is not downloaded to embed it; the embed says *“summary.md” is not on this PC yet, so it cannot be shown here.* On a note with thousands of links and embeds, one that could not be looked up says *“summary.md” could not be loaded just now.* with a **Try again** button.
 - **`![[image.png]]`** embeds an image. Add a size after a pipe: `![[image.png|240]]` for a width, `![[image.png|240x180]]` for width and height.
 
 In Live mode wikilinks render as styled references and note embeds show as compact chips; put the cursor on one and the raw source comes back for editing. A wikilink opens in Live on the same gestures as a link.
@@ -377,9 +379,9 @@ The magnifier button on the top toolbar, or **Ctrl+F**, opens the find and repla
 - Type in the **Find** field. The match count shows beside it live ("3 matches", "no matches", or "bad regex" if a regular expression will not compile). If you had a single line selected when you opened the panel, it seeds the Find field for you.
 - **Enter** jumps to the next match and **Shift+Enter** to the previous, the same as the **‹** and **›** arrows. Each match is scrolled to the centre of the view so it is always in sight.
 - Three toggles change how Find matches:
-  - **Aa** - match case
-  - **\b** - match whole word
-  - **.\*** - treat the Find text as a regular expression
+  - **Aa**: match case
+  - **\b**: match whole word
+  - **.\***: treat the Find text as a regular expression
 - The panel opens as find-only. The **⇅** toggle reveals the Replace row when you want it, so Enter always means "next match" and can never replace something by accident. (Opening the panel from the right-click menu's Find / Replace item reveals the row straight away.)
 - With Replace open, **Replace** changes the current match; **All** replaces every match at once. Enter in the Replace field also replaces the current match. The count updates after each replace.
 
@@ -393,13 +395,13 @@ Right-click an underlined word for a short list of suggestions at the top of the
 
 ### Dictionaries
 
-The **Dictionaries** picker (next to the spell-check toggle) chooses which languages to check against. English (US) is built in and works offline straight away. Open the dropdown to add more: English (UK), Australian and Canadian English, the German family including Austrian, Swiss and Low German (with compound words handled properly), and the major European languages plus Greek, Turkish, Hebrew, Korean and others - over fifty in all.
+The **Dictionaries** picker (next to the spell-check toggle) chooses which languages to check against. English (US) is built in and works offline straight away. Open the dropdown to add more: English (UK), Australian and Canadian English, the German family including Austrian, Swiss and Low German (with compound words handled properly), and the major European languages plus Greek, Turkish, Hebrew, Korean and others, over fifty in all.
 
-Each added dictionary downloads once, a few hundred kilobytes, and is then cached so it works offline from then on. A pill shows "downloading" while it fetches and turns into a plain chip when it is ready. Add as many as you like and they are all used together, so a note that mixes languages is checked against every one - a word is treated as correct if any of your dictionaries knows it. Remove one with the × on its chip.
+Each added dictionary downloads once, a few hundred kilobytes, and is then cached so it works offline from then on. A pill shows "downloading" while it fetches and turns into a plain chip when it is ready. Add as many as you like and they are all used together, so a note that mixes languages is checked against every one: a word is treated as correct if any of your dictionaries knows it. Remove one with the × on its chip.
 
 ## Go to line
 
-Press **Ctrl+G** in any editor surface - markdown Live or Source, and code files in Source - to open the Go to line popup. It opens seeded with the current line; type a line number (within the document's length) and press Enter, or click Go, to jump to that line and centre it. The right-click menu also offers Go to line, in Source view only, where lines are the visible unit; Live renders blocks, so a line number means nothing there and the menu leaves it out. (In the [binary inspector](09-binary-inspector.md), Ctrl+G jumps to a byte offset instead.)
+Press **Ctrl+G** in any editor surface (markdown Live or Source, and code files in Source) to open the Go to line popup. It opens seeded with the current line; type a line number (within the document's length) and press Enter, or click Go, to jump to that line and centre it. The right-click menu also offers Go to line, in Source view only, where lines are the visible unit; Live renders blocks, so a line number means nothing there and the menu leaves it out. (In the [binary inspector](09-binary-inspector.md), Ctrl+G jumps to a byte offset instead.)
 
 ## Saving
 
@@ -496,13 +498,13 @@ The banner is for when two versions really are in play. It appears and stays unt
 - **Unsaved edits in another window.** If another DopusWorX window holds unsaved edits for the same file, the banner says so and offers **Use those edits here** (adopt them and carry on), **Save a copy & reload** (writes your edits to a timestamped copy beside the file, then loads the disk version) or **View disk version**. Viewing the disk version never touches the other window's edits; they stay safe in that window.
 - **Edits here and a change outside.** If you have unsaved edits and the file also changed on disk or in another window, **Keep my edits** keeps your version and makes your next save win; **Save a copy & reload** writes your edits to a timestamped copy beside the file and then loads the disk version; **Discard my edits and load it** takes the disk version.
 - **A save lost the race.** If a save finds the disk copy changed first, **Keep my edits** saves your version over it; **Save a copy & reload** keeps both, as a timestamped copy beside the file; **Discard my edits and load it** takes the disk version.
-- **No local edits, new content elsewhere.** If your copy is clean and the file changed on disk or was saved by another window, the banner asks whether to **Load the new version**, **Keep this version**, or **Save a copy & load new**, which banks the version on screen as a timestamped copy beside the file before the new one loads - once the new version loads, the old one exists nowhere else.
+- **No local edits, new content elsewhere.** If your copy is clean and the file changed on disk or was saved by another window, the banner asks whether to **Load the new version**, **Keep this version**, or **Save a copy & load new**, which banks the version on screen as a timestamped copy beside the file before the new one loads; once the new version loads, the old one exists nowhere else.
 
-This prompt is controlled by **Ask before reloading** in Settings, on the General tab under Open & save (on by default). Turn it off and a clean file reloads straight away with a brief notice instead of a banner - useful for logs or generated files that update on their own. Unsaved edits plus a change outside always prompt regardless of this setting.
+This prompt is controlled by **Ask before reloading** in Settings, on the General tab under Open & save (on by default). Turn it off and a clean file reloads straight away with a brief notice instead of a banner, useful for logs or generated files that update on their own. Unsaved edits plus a change outside always prompt regardless of this setting.
 
 Every banner answer shows a brief toast with an **Undo** button that brings the banner back so you can choose again; undoing a load also puts the older text back on screen. If the file moves on again while the toast is up, it steps aside rather than offer an undo it can no longer honour.
 
-If you would rather not have unsaved edits come back at all, turn on **Reload external changes** in Settings, on the General tab under Open & save: the disk version is then always used. Save before you close - with this on, unsaved edits from a previous session are gone.
+If you would rather not have unsaved edits come back at all, turn on **Reload external changes** in Settings, on the General tab under Open & save: the disk version is then always used. Save before you close: with this on, unsaved edits from a previous session are gone.
 
 ### Saved versions
 
@@ -517,7 +519,7 @@ Every save banks the version it is about to overwrite, so the last few saved sta
 
 ### Undo and redo
 
-The undo and redo buttons on the top toolbar step through your edit history. **Hold** either button for about half a second to open a list of recent states. Each entry leads with what the step did and a quoted snippet of the text it touched - Cut "Some words…", Paste "the new paragraph…" - plus how much the document grew or shrank (+120, −45) and how long ago. Click an entry to jump straight back to that state instead of stepping one edit at a time. The list keeps up to 40 recent states per file.
+The undo and redo buttons on the top toolbar step through your edit history. **Hold** either button for about half a second to open a list of recent states. Each entry leads with what the step did and a quoted snippet of the text it touched (Cut "Some words…", Paste "the new paragraph…") plus how much the document grew or shrank (+120, −45) and how long ago. Click an entry to jump straight back to that state instead of stepping one edit at a time. The list keeps up to 40 recent states per file.
 
 <div align="center"><img src="images/undo-history.png" width="460" alt="Holding the undo button opens a history of checkpoints, each named with its action, a quoted snippet, a size delta and an age"></div>
 
@@ -537,7 +539,7 @@ If you prefer the toolbars without their pushpins, turn **Show toolbar pins** of
 
 ### Toolbar colours
 
-Under the **Toolbar colours** sub-heading at the foot of the Toolbars section sit four fields that recolour both toolbar pills: background, text and icons, border, and the resting opacity (they always sharpen to fully opaque under the pointer). Leave a field empty to keep the active palette's own toolbar chrome. Whatever background you pick, the selected mode tab and hover feedback adjust automatically to stay readable - on a bright bar the active tab becomes a dark pill with the bar's colour for its label, and the reverse on a dark bar. A **Reset all** link under the four fields clears them back to the palette defaults in one click.
+Under the **Toolbar colours** sub-heading at the foot of the Toolbars section sit four fields that recolour both toolbar pills: background, text and icons, border, and the resting opacity (they always sharpen to fully opaque under the pointer). Leave a field empty to keep the active palette's own toolbar chrome. Whatever background you pick, the selected mode tab and hover feedback adjust automatically to stay readable: on a bright bar the active tab becomes a dark pill with the bar's colour for its label, and the reverse on a dark bar. A **Reset all** link under the four fields clears them back to the palette defaults in one click.
 
 ### Zoom
 
@@ -584,7 +586,7 @@ One rough edge worth knowing: a markdown file uses one spacing for the whole doc
 
 ### Single newlines as line breaks
 
-Standard markdown joins lines separated by a single newline into one paragraph, and both views honour that. With the setting **off** (the default), a hard-wrapped paragraph flows to the pane width in Reading *and* in Live - Live renders each interior newline as a space, so three short source lines read as one flowing paragraph, exactly as Reading shows them. Switch to Source to see (or edit) the raw line breaks.
+Standard markdown joins lines separated by a single newline into one paragraph, and both views honour that. With the setting **off** (the default), a hard-wrapped paragraph flows to the pane width in Reading *and* in Live: Live renders each interior newline as a space, so three short source lines read as one flowing paragraph, exactly as Reading shows them. Switch to Source to see (or edit) the raw line breaks.
 
 If you want a newline in the source to be a visible line break instead (the way chat apps and some note tools treat it), turn on **Render single newlines as breaks** in Settings, on the Markdown tab under Document. Every line you type then stays on its own line in Reading and Live alike, and the caret, cut and paste all work line by line, matching the source exactly.
 
@@ -592,7 +594,7 @@ To force a line break within a paragraph while the setting is off, end the line 
 
 ### Selection match highlighting
 
-Select two or more characters and every other occurrence of that text is softly tinted in all three modes - Reading, Live and Source - so you can see where a word or phrase appears without running a search. The highlight is capped at 100 matches so large documents are not washed out. Turn it on or off with **Highlight matching text** in Settings, on the Markdown tab under Document (on by default).
+Select two or more characters and every other occurrence of that text is softly tinted in all three modes (Reading, Live and Source) so you can see where a word or phrase appears without running a search. The highlight is capped at 100 matches so large documents are not washed out. Turn it on or off with **Highlight matching text** in Settings, on the Markdown tab under Document (on by default).
 
 ### Opening links
 
@@ -605,11 +607,13 @@ There are three ways to open a link:
 What opening a link to a file does:
 
 - A web address always opens in your browser, whichever way you click it. A mail or phone link opens your mail or phone program. Either only opens when you click it.
-- A link to a file on your disc, such as `[report](report.pdf)` or `[notes](C:/Work/notes.txt)`, opens in DopusWorX when DopusWorX can show that kind of file. Otherwise an ordinary document opens with its own program. Anything else, such as a program, a script, a shortcut or a disc image, is never run: it is shown selected in its folder in a new Opus tab, and a short note says why.
+- A link to a file on your disk, such as `[report](report.pdf)` or `[notes](C:/Work/notes.txt)`, opens in DopusWorX when DopusWorX can show that kind of file. Otherwise an ordinary document opens with its own program. Anything else, such as a program, a script, a shortcut or a disk image, is never run: it is shown selected in its folder in a new Opus tab, and a short note says why.
 - A relative link can go up a folder with `../`, as in `[plan](../plans/plan.pdf)`. One that would climb above the drive, or off the network share the note is on, opens nothing, and a short note says it is not a path to a file.
 - A link to a file on a network share, such as `[sheet](//server/team/sheet.xlsx)`, opens only when the document is on that same share. A link to any other share is not opened, and a short note says so.
-- A wikilink, such as `[[other note]]` or `[[other note#Section]]`, is found the way Obsidian finds it, from the note's folder and the folders above it, and then opens like any other link. With a section, the note opens at that heading. One whose target cannot be found does nothing, and one that names the note you are in (`[[note]]` or `[[note.md]]` from note.md) never reloads it: with a section it scrolls there, without one it does nothing. `[[note.csv]]` beside it names the other file and opens that.
+- A wikilink, such as `[[other note]]` or `[[other note#Section]]`, is found the way Obsidian finds it, from the note's folder and the folders above it, and then opens like any other link. With a section, the note opens at that heading. A target found outside the note's own folder is held to the same limits as an embed (see [Wikilinks and embeds](#wikilinks-and-embeds)). One whose target cannot be found does nothing, and one that names the note you are in (`[[note]]` or `[[note.md]]` from note.md) never reloads it: with a section it scrolls there, without one it does nothing. `[[note.csv]]` beside it names the other file and opens that.
 - A relative link, a picture, a wikilink or an embed inside an embedded note or HTML page is read from that file's own folder, not the outer note's, so a note embedded from a subfolder shows its pictures and its links go where its author meant. This holds however deep the embeds go. An embed that leads back to a note it already sits in, the one on screen included, stops there with a short note.
+- A file kept in the cloud and not on this PC yet is not downloaded just to show it here. A click on a link to one that DopusWorX would show as text opens nothing, and a short note says *That file is not on this PC yet, so it was not opened. Open with its program downloads it.* A link to a PDF in that state opens a card here saying *This file is not on this PC yet.*, and a book one saying it could not be read, each with **Open with its program** and **Show in Opus**.
+- Links and embeds are checked in the background, so a slow or dead network drive, or a note with thousands of links, does not hold up Directory Opus. If the check of a link you clicked takes more than a few seconds, the click does nothing, now or later, and a short note says *That took too long to check, so it was not opened. Try again in a moment.*
 
 Right-click a link to a file, or a wikilink, for more: **Open in DopusWorX**, **Open in new window**, **Open with its program**, **Show in Opus**, **Show in a new Opus tab**, **Copy path** and **Copy link text**. An entry that cannot work for that file is greyed: a file that is not there, a kind DopusWorX cannot show, or a program that may not be opened. A wikilink's entries act on the file it is found to name; one whose target cannot be found keeps them all greyed but Copy link text. See [06-context-menus.md](06-context-menus.md).
 
@@ -631,8 +635,8 @@ Several appearance options for Source editors and rendered code blocks live in S
 
 - **Tab width (columns)** (General &rsaquo; Source): how many columns a tab character occupies in Source and code editors. Accepts 1-8, default 4.
 - **Line-number gutter** (General &rsaquo; Source): Off (no line numbers), Plain (neutral gutter), Accent bar (coloured bar on the left edge over a light tint), or Filled accent (accent colour fills the gutter column with numbers on top). It is the only gutter Source has: folding is marked on the line itself, not in a column of its own.
-- **Source editor** (Appearance): optional overrides for the Source view. Five change its type and colour - Source font (falls back to the Code font if empty), Source font size in px (falls back to the Code font size if empty), Source line height as a multiplier (falls back to the Code line height if empty), Source text colour (follows the active palette if empty; syntax tokens keep their own colours), and Source line-highlight colour (follows the UI accent or the Source editor palette if empty). Six more set its layout, separate from the markdown page: Source page width (Match page width, Fixed width or Fill), Source max width (the cap in Fixed width, following the Page max width if empty), and Source padding left, right, top and bottom (a bare number is pixels, or any CSS length). Setting any field overrides only that property; the layout fields apply to the single Source view only, not Reading, Live or split.
-- **Code blocks** (Appearance): four optional fields that govern rendered code blocks in markdown - Code font, Code font weight, Code font size, and Code line height. Empty fields follow the palette or body defaults.
+- **Source editor** (Appearance): optional overrides for the Source view. Five change its type and colour: Source font (falls back to the Code font if empty), Source font size in px (falls back to the Code font size if empty), Source line height as a multiplier (falls back to the Code line height if empty), Source text colour (follows the active palette if empty; syntax tokens keep their own colours), and Source line-highlight colour (follows the UI accent or the Source editor palette if empty). Six more set its layout, separate from the markdown page: Source page width (Match page width, Fixed width or Fill), Source max width (the cap in Fixed width, following the Page max width if empty), and Source padding left, right, top and bottom (a bare number is pixels, or any CSS length). Setting any field overrides only that property; the layout fields apply to the single Source view only, not Reading, Live or split.
+- **Code blocks** (Appearance): four optional fields that govern rendered code blocks in markdown: Code font, Code font weight, Code font size, and Code line height. Empty fields follow the palette or body defaults.
 
 ## Keyboard shortcuts
 

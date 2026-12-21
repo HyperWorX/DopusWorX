@@ -3,16 +3,23 @@
 <div align="center"><img src="images/reading.png" width="640" alt="A Markdown file open in Reading mode, with the mode and Save buttons in the top toolbar"></div>
 
 1. Install DopusWorX (see the main README), then open any supported file in the
-   Directory Opus viewer pane or the pop-out viewer window. The pop-out window
-   has a subtle translucent button in its top-right corner that toggles full
-   screen -- the icon switches between expand and collapse arrows to show the
-   current state. F11 does the same thing from the keyboard.
+   Directory Opus viewer pane or the pop-out viewer window. Each kind of file
+   opens in a view made for it: Markdown as a rendered page, code in a
+   highlighted editor, a CSV as a grid, HTML as its own page, an `.epub` as a
+   book you turn a page at a time, and a binary file in the hex inspector. PDFs
+   get a view of their own too, but the type starts off so Opus keeps its own
+   PDF preview until you turn it on in Settings, File types. See
+   [File types and views](02-file-types.md) for the full list. The pop-out
+   window has a subtle translucent button in its top-right corner that toggles
+   full screen; the icon switches between expand and collapse arrows to show
+   the current state. F11 does the same thing from the keyboard.
 2. For a Markdown file, switch between **Reading**, **Live** and **Source** in the
    top toolbar. Click Source again for the split preview. You can set which of
    these a Markdown file opens in by default.
 3. Edit in Live or Source and save with the toolbar Save button, or turn on
    auto-save. Save As and Save a Copy are on the Save menu. Turn on spell check
-   in Settings if you want misspelled words underlined while you type.
+   in Settings (General, Language) if you want misspelled words underlined
+   while you type.
 4. Right-click anywhere for the context menu. It works with the mouse, the
    keyboard (arrow keys to move, Enter to choose, Escape to close) and a press
    and hold on a touchscreen. On a Markdown file it also offers Set banner image,
@@ -24,8 +31,9 @@
 6. Open **Settings** (the gear icon) to choose a palette, set fonts and spacing,
    pick the interface language (English or 简体中文), pick the spell-check
    dictionaries, adjust the Mermaid diagram options, pick which view Markdown
-   opens in, customise the toolbar, map which file types open in DopusWorX,
-   and, on the General tab under **Advanced**, pick which
+   opens in, set how e-books and PDFs look and read, customise the toolbar,
+   map which file types open in DopusWorX, and, on the General tab under
+   **Advanced**, pick which
    graphics card the viewer renders on (handy on a laptop that has both an
    integrated and a dedicated GPU; this one takes effect the next time DopusWorX
    starts rather than straight away). Under that setting DopusWorX shows which card
@@ -36,23 +44,27 @@
    take effect when you press **Apply file associations**, and any you have not
    applied are dropped quietly when you close. The **About** tab also has a
    **Check for updates** button; if a newer release is found, an **Install
-   update** button appears -- click it and DopusWorX downloads, verifies, and
+   update** button appears. Click it and DopusWorX downloads, verifies, and
    installs the update for you, so you do not need to download and run the installer yourself.
    DopusWorX also checks for a new release on its own shortly after it starts. When one is
    waiting it puts a small dot on the **About** tab and shows a slim notice at the top of
    Settings the first time; dismiss the notice and it stays gone for that version. Installing
-   is still up to you -- the automatic check only tells you an update is there.
+   is still up to you: the automatic check only tells you an update is there.
 
-<div align="center"><img src="images/settings-dialog.png" width="560" alt="The Settings window on the Appearance tab, showing the five tabs along the top and the Apply and Close buttons at the bottom"></div>
+<div align="center"><img src="images/settings-dialog.png" width="560" alt="The Settings window on the Appearance tab, with the tabs along the top, the section ribbon down the left, and the Apply and Close buttons at the bottom"></div>
 
 ## Finding your way around Settings
 
-There are five tabs. **Appearance** holds the palette, the colours, the fonts and
-the shape of the page. **General** holds the interface language, how files open
-and save, the Source and Binary views, and the toolbars. **Markdown** holds how
-a markdown document renders, along with its images, diagrams, maths and table of
-contents. **File types** is the grid of extensions, and **About** is the version
-and the update check.
+There are six tabs. **Appearance** holds the palette, the colours, the fonts and
+the shape of the page. **General** holds the interface language and spell check,
+how files open and save, the Source and Binary views, and the toolbars.
+**Markdown** holds how a markdown document renders, along with its images,
+diagrams, maths and table of contents. **Books** holds how e-books and PDFs look
+and read: the type, the paragraphs, the page colour, line length and margins,
+how pages turn, footnotes, your place and reading progress, and the page colour
+for PDFs, with a sample page that shows each change as you make it.
+**File types** is the grid of extensions, and **About** is the version, the
+update check and the credits.
 
 Each tab lists its sections in a ribbon down the left, every name carrying the
 section's glyph and how many settings are in it, so a tab you have not opened
@@ -98,15 +110,18 @@ showing it, so it can reach DopusWorX.
 If the file comes down and the pane still shows the icon, select another file and
 then this one again.
 
+A link or an embed in a note does not download an online-only file just to show
+it in DopusWorX either; see [Opening links](03-editing.md#opening-links).
+
 ## More
 
-- [File types and views](02-file-types.md) - what each kind of file does.
-- [Editing](03-editing.md) - modes, the formatting toolbar, find and replace, saving.
-- [Maths](04-maths.md) - LaTeX, AsciiMath, the symbol panel and macros.
-- [Diagrams](08-mermaid.md) - Mermaid flowcharts, sequence, class, state and more.
-- [CSV grids](05-csv.md) - sorting, editing, filtering, freezing and more.
-- [Context menus](06-context-menus.md) - the right-click menus, by mouse, keyboard or touch, and the Save menu.
-- [Palettes](07-palettes.md) - the built-in palettes and the Appearance settings.
-- [Binary inspector](09-binary-inspector.md) - the hex view, the data inspector and the opt-in byte editor.
-- [E-books](10-ebooks.md) - the EPUB book view, title page, contents and chapter pill.
-- [PDFs](11-pdf.md) - turning the PDF view on, the page pill, find, links, page colour and printing.
+- [File types and views](02-file-types.md): what each kind of file does.
+- [Editing](03-editing.md): modes, the formatting toolbar, find and replace, saving.
+- [Maths](04-maths.md): LaTeX, AsciiMath, the symbol panel and macros.
+- [Diagrams](08-mermaid.md): Mermaid flowcharts, sequence, class, state and more.
+- [CSV grids](05-csv.md): sorting, editing, filtering, freezing and more.
+- [Context menus](06-context-menus.md): the right-click menus, by mouse, keyboard or touch, and the Save menu.
+- [Palettes](07-palettes.md): the built-in palettes, the Directory Opus palette and the Appearance settings.
+- [Binary inspector](09-binary-inspector.md): the hex view, the data inspector and the opt-in byte editor.
+- [E-books](10-ebooks.md): the EPUB book view, title page, contents and chapter pill.
+- [PDFs](11-pdf.md): turning the PDF view on, the page pill, find, links, page colour and printing.

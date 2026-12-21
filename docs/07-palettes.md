@@ -1,19 +1,23 @@
 # Palettes
 
 34 built-in palettes &middot; 20 dark &middot; 14 light, plus the **Default** dark
-and light themes the viewer falls back to when no palette is pinned. Thirty-two
-of them have a card below. The two GitHub Web palettes do not, because what they
-look like is a GitHub page: open a README under one and you are looking at the
-card already.
+and light themes the viewer falls back to when no palette is pinned. Each of
+them has a card below. The two GitHub Web cards show their colours; the layout
+they bring with them is described under
+[The GitHub pairs](#the-github-pairs-and-which-one-you-want). The Directory
+Opus palette is not one of the 34 and has no card, since it is built from your
+own Opus colours.
 
 Out of the box no palette is fixed: the page follows the Opus pane background
 (light or dark), which is what the **Default Dark** and **Default Light** cards
-below show. Pick any of the named palettes to pin it instead.
+below show. Pick any of the named palettes to pin it instead, or pick
+**Directory Opus** to build one from your own Opus colours and fonts (see
+[The Directory Opus palette](#the-directory-opus-palette) below).
 
 Each card shows two states of the live editor:
 
-- **Cursor elsewhere** - markers hidden / replaced (the rendered look).
-- **Cursor on line** - raw markdown source revealed.
+- **Cursor elsewhere**: markers hidden / replaced (the rendered look).
+- **Cursor on line**: raw markdown source revealed.
 
 Every marker token is coloured via the palette accent; bold / italic / strike / inline-code each get their own palette-derived colour.
 
@@ -45,19 +49,22 @@ Every marker token is coloured via the palette accent; bold / italic / strike / 
 <td width="50%"><b>GitHub Dark</b><br><img src="palette-images/github-dark.png" alt="GitHub Dark"></td>
 </tr>
 <tr>
+<td width="50%"><b>GitHub Web Dark</b><br><img src="palette-images/github-web-dark.png" alt="GitHub Web Dark"></td>
 <td width="50%"><b>Obsidianite</b><br><img src="palette-images/obsidianite.png" alt="Obsidianite"></td>
+</tr>
+<tr>
 <td width="50%"><b>PLN Dark</b><br><img src="palette-images/pln-dark.png" alt="PLN Dark"></td>
-</tr>
-<tr>
 <td width="50%"><b>AnuPpuccin Frappé</b><br><img src="palette-images/anuppuccin-frappe.png" alt="AnuPpuccin Frappé"></td>
+</tr>
+<tr>
 <td width="50%"><b>Everforest</b><br><img src="palette-images/everforest.png" alt="Everforest"></td>
-</tr>
-<tr>
 <td width="50%"><b>Rosé Pine</b><br><img src="palette-images/rose-pine.png" alt="Rosé Pine"></td>
-<td width="50%"><b>Vesper</b><br><img src="palette-images/vesper.png" alt="Vesper"></td>
 </tr>
 <tr>
+<td width="50%"><b>Vesper</b><br><img src="palette-images/vesper.png" alt="Vesper"></td>
 <td width="50%"><b>Red Rascal</b><br><img src="palette-images/red-rascal.png" alt="Red Rascal"></td>
+</tr>
+<tr>
 <td width="50%"><b>NibWorX</b><br><img src="palette-images/nibworx.png" alt="NibWorX"></td>
 </tr>
 </table>
@@ -75,22 +82,25 @@ Every marker token is coloured via the palette accent; bold / italic / strike / 
 </tr>
 <tr>
 <td width="50%"><b>GitHub Light</b><br><img src="palette-images/github-light.png" alt="GitHub Light"></td>
+<td width="50%"><b>GitHub Web Light</b><br><img src="palette-images/github-web-light.png" alt="GitHub Web Light"></td>
+</tr>
+<tr>
 <td width="50%"><b>Ayu Light</b><br><img src="palette-images/ayu-light.png" alt="Ayu Light"></td>
-</tr>
-<tr>
 <td width="50%"><b>Gruvbox Light</b><br><img src="palette-images/gruvbox-light.png" alt="Gruvbox Light"></td>
+</tr>
+<tr>
 <td width="50%"><b>Catppuccin Latte</b><br><img src="palette-images/catppuccin-latte.png" alt="Catppuccin Latte"></td>
-</tr>
-<tr>
 <td width="50%"><b>One Light</b><br><img src="palette-images/one-light.png" alt="One Light"></td>
+</tr>
+<tr>
 <td width="50%"><b>Tokyo Night Day</b><br><img src="palette-images/tokyo-night-day.png" alt="Tokyo Night Day"></td>
-</tr>
-<tr>
 <td width="50%"><b>Nord Light</b><br><img src="palette-images/nord-light.png" alt="Nord Light"></td>
-<td width="50%"><b>Alucard</b><br><img src="palette-images/alucard.png" alt="Alucard"></td>
 </tr>
 <tr>
+<td width="50%"><b>Alucard</b><br><img src="palette-images/alucard.png" alt="Alucard"></td>
 <td width="50%"><b>Obsidianite Light</b><br><img src="palette-images/obsidianite-light.png" alt="Obsidianite Light"></td>
+</tr>
+<tr>
 <td width="50%"><b>NibWorX Light</b><br><img src="palette-images/nibworx-light.png" alt="NibWorX Light"></td>
 </tr>
 </table>
@@ -147,11 +157,62 @@ over completely, flat colours and all. Choosing NibWorX or NibWorX Light there,
 on some other page palette, gives you their flat colours for the same reason. Printing drops the sweep too and prints the flat colours, which sit at
 the middle of each gradient.
 
+## The Directory Opus palette
+
+**Directory Opus** in the Global palette dropdown builds a palette from the
+colours and fonts you have set in Opus, so a document reads like the rest of
+your Opus window. It sits second in the list, under Default Auto and above the
+Dark and Light groups.
+
+What it takes from Opus:
+
+- **The page and the text.** The page is the file display's background and the
+  body text is its file text colour. When that colour reads at under 4.5:1 on
+  the page, the text viewer's text colour is taken in its place if it reads at
+  4.5:1, and otherwise whichever of the two comes closer, made readable as
+  described below.
+- **The colours for everything else.** Headings, links, bold, italic, inline
+  code and the code colours come from the coloured parts of your scheme: the
+  selected folder tab, folder names, group headers, favourites, the path in the
+  folder tree and system files. Greys are left out, two colours too close to tell
+  apart count as one, and the selected tab's colour leads. A scheme with fewer
+  than four colours to give is topped up with neutral ones, so each role still
+  gets its own.
+- **Highlight and code blocks.** Highlighted text takes the file display's
+  selection colour when it stands out from the page, and the accent otherwise.
+  A code block takes the text viewer's background when that is a near shade of
+  the page, and a shade of the page otherwise.
+- **The fonts.** The file display font becomes the Body font, Opus's code font
+  the Code font, and the text viewer font the Source font, each with the usual
+  fallbacks after it and only if it is installed. Picking the palette fills in
+  those three fields.
+- **Light or dark.** Opus keeps a light and a dark set of colours. DopusWorX
+  uses whichever is closer to the colour your viewer pane is showing.
+
+Every colour is checked against the surface it lands on before the palette is
+offered. One that falls short is lightened or darkened, keeping its hue, until
+it reads: body text, headings, links, bold, italic, inline code and the accent
+clear 4.5:1 on the page, code colours clear 4.5:1 on the code background with
+comments at 3:1, and highlighted text clears 4.5:1 on its highlight. The code
+background has to sit a gentle step off the page, and a link must not share its
+colour with bold text or an H2. If the finished palette still misses any of
+these, **Directory Opus** is not in the dropdown at all. It is also left out
+when Opus's settings file cannot be read or gives no page and text colour.
+
+The palette is rebuilt from Opus's settings each time you open Settings and each
+time you pick it, so after you change your Opus colours or fonts, pick
+**Directory Opus** again and it takes the new ones. While it is your saved
+palette and you have not changed any of its colours or fonts in Settings since
+you last applied it, it also picks up a changed Opus scheme by itself. Once you
+edit one of them your edit wins, and the palette is left alone until you pick it
+again.
+
 ## Appearance settings
 
 The palettes above set a whole look at once. You pick them from the **Global
 palette** dropdown in Settings &rsaquo; Appearance, with dark and light palettes
-grouped and Default Auto following the Opus pane. For finer control, the rest of
+grouped, Default Auto following the Opus pane, and Directory Opus under it when
+your Opus colours make a readable palette. For finer control, the rest of
 the Appearance tab overrides individual colours, fonts, headings, list spacing, rules
 and page layout on top of the active palette; an empty field falls back to the palette
 default. GloWorX is the exception: its neon look is pinned in the stylesheet, so its
@@ -253,7 +314,7 @@ A few related controls sit alongside the palette picker:
   inside it: the gap between a quote's bar and its text stays where it is.
 - **Quotes**, **Tables** and **Lines**, further down the Appearance tab, hold the
   blockquote and table colours and the horizontal rule: its colour, its thickness
-  and its **style** - solid, a gradient fade, a centre fade, dotted, dashed, a
+  and its **style**: solid, a gradient fade, a centre fade, dotted, dashed, a
   double line, or three centred diamonds. (The banner height is on the Markdown
   tab, under Images.)
 - **Quote line spacing** and **Quote paragraph spacing**, in that same Quotes

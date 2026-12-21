@@ -35,32 +35,32 @@ These are the items you can see, roughly top to bottom. Not all show at once.
   - **Image...** opens the same image dialog as the editing toolbar's image button. The submenu is Markdown-only because it writes a Markdown image line `![alt](path)`, which is inert anywhere else. Code, HTML, CSV and even LaTeX / TeX source editors do not show it: LaTeX is prose-like for maths but uses `\includegraphics`, not Markdown image syntax.
   - **Table...** opens the same table dialog as the editing toolbar's table button (size grid or Cols × Rows, table position, header row and header column).
   - **Table of Contents** drops a contents block at the top of the document, or refreshes the one already there. It sits between two hidden markers and keeps itself in step as you add, remove or rename headings, so it never goes stale. Its title and numbering follow the Table of contents settings (see [03-editing.md](03-editing.md)).
-- **Alignment.** Editable Markdown only. A submenu of **Left**, **Center**, **Right** and **Justify** that aligns the selection, the table under the caret, or the current line. It wraps the block in an alignment container that renders the same in Reading, Live and export. On a table the wrapper moves the table itself, not just the text in its cells, the same as the table directive's `center` and `right` flags (see Table options in [03-editing.md](03-editing.md)). Picking a new alignment replaces the existing one rather than stacking wrappers; picking the block's current alignment again removes it, and **Left** (the default) always removes it - a clean toggle, never a nest.
+- **Alignment.** Editable Markdown only. A submenu of **Left**, **Center**, **Right** and **Justify** that aligns the selection, the table under the caret, or the current line. It wraps the block in an alignment container that renders the same in Reading, Live and export. On a table the wrapper moves the table itself, not just the text in its cells, the same as the table directive's `center` and `right` flags (see Table options in [03-editing.md](03-editing.md)). Picking a new alignment replaces the existing one rather than stacking wrappers; picking the block's current alignment again removes it, and **Left** (the default) always removes it: a clean toggle, never a nest.
 - **Find / Replace...** Editable surfaces only. Opens the find panel with the Replace row already showing. In a read-only view use Ctrl+F or the toolbar magnifier instead: find works in every mode, only the menu item is held back.
 - **Set banner image...** Markdown documents, in any mode. Opens a search box; type a word, press Enter, and click a result to set it as the note's banner image (it writes the `banner:` frontmatter for you). It searches Wikimedia Commons by default, with Openverse on its own tab beside it, and falls back to Openverse automatically if Commons is unreachable. Set an Unsplash Access Key in Settings to add Unsplash as a third tab; an Openverse key is optional and only lifts its rate limit. See Set banner image in [03-editing.md](03-editing.md).
-- **Go to line...** Source views only - markdown Source, and a code file's Source view - where lines are the visible unit. It opens a small popup; type a line number and press Enter (or click Go) to jump to that line and centre it. Ctrl+G does the same and also works in Live, but the menu leaves the item out there since Live renders blocks and a line number means nothing.
-- **Format document.** Code files DopusWorX has a formatter for (JSON today), where it pretty-prints the file - the fix for a minified one-line file - and Markdown documents in Live and Source, where it gives the source a conservative tidy-up. Either way it is a normal edit: it marks the file dirty and only reaches disk when you save.
+- **Go to line...** Source views only (markdown Source, and a code file's Source view), where lines are the visible unit. It opens a small popup; type a line number and press Enter (or click Go) to jump to that line and centre it. Ctrl+G does the same and also works in Live, but the menu leaves the item out there since Live renders blocks and a line number means nothing.
+- **Format document.** Code files DopusWorX has a formatter for (JSON today), where it pretty-prints the file (the fix for a minified one-line file), and Markdown documents in Live and Source, where it gives the source a conservative tidy-up. Either way it is a normal edit: it marks the file dirty and only reaches disk when you save.
 - **Math.** A single submenu that changes with what is under your cursor. It only appears where maths makes sense (a prose-like file with maths switched on, or a rendered equation you have clicked):
   - On plain text or a selection, it offers **Inline math  $...$** and **Block math  $$...$$**, which wrap the selection (or drop an empty equation at the cursor).
   - With the cursor inside an existing `$...$` or `$$...$$` region, it offers the swaps instead: **Convert to inline** / **Convert to block**, and **Convert to LaTeX** / **Convert to AsciiMath** (labelled for whichever the equation is now). A fenced `am` block only offers the LaTeX / AsciiMath swap.
   - On a rendered equation, even in read-only Reading, you also get **Copy (LaTeX)** and **Copy (AsciiMath)**, which copy the equation in either notation regardless of how it was typed.
 - **Copy link address** and **Open link in browser.** Only when you right-click a link. **Copy link address** shows for any real address (web, mailto, tel) but not a bare in-page `#anchor`; it copies the raw href as written. **Open link in browser** only shows for real external http(s) links; it opens them in your default browser.
-- **Links to a file on your disc.** In Reading, Live, an embedded note or HTML page, and a PDF, right-clicking a link to a local file (a relative path, a drive path, a network share path, or a `file:///C:/...` link; in a PDF, not a share path) gives its own set in place of Copy link address:
+- **Links to a file on your disk.** In Reading, Live, an embedded note or HTML page, and a PDF, right-clicking a link to a local file (a relative path, a drive path, a network share path, or a `file:///C:/...` link; in a PDF, not a share path) gives its own set in place of Copy link address:
   - **Open in DopusWorX** shows the file in this pane, when DopusWorX can show that kind of file. Back returns to the note.
   - **Open in new window** opens the file in a new viewer window, or a folder in a new Opus tab, the same as Ctrl+clicking the link.
-  - **Open with its program** opens an ordinary document with the program Windows has for it. Programs, scripts, shortcuts and disc images are never run this way.
+  - **Open with its program** opens an ordinary document with the program Windows has for it. Programs, scripts, shortcuts and disk images are never run this way.
   - **Show in Opus** and **Show in a new Opus tab** show the file selected in its folder (a folder link opens the folder).
   - **Copy path** copies the full Windows path; **Copy link text** copies the words of the link (not on a link in a PDF, which has none).
 
   The menu opens straight away and then greys out anything that cannot work for that file: everything but the two copies when the file is not there, Open in DopusWorX for a kind it cannot show, Open with its program for a program or script. If an action still does not do what you asked, a short note at the foot of the pane says why, for example "Programs and scripts only show in their folder."
 
   A wikilink gets the same set, in Reading and in Live, acting on the file the link is found to name (for `[[#Heading]]`, the note you are in). A wikilink whose target cannot be found keeps the set with everything greyed but **Copy link text**.
-- **Copy image address.** Only when you right-click an image. For a local image, copies the path back to something close to what you wrote in the document -- not the internal URL the viewer loads it through, which is useless outside the viewer. External http(s) and data: image addresses are copied unchanged.
+- **Copy image address.** Only when you right-click an image. For a local image, copies the path back to something close to what you wrote in the document, not the internal URL the viewer loads it through, which is useless outside the viewer. External http(s) and data: image addresses are copied unchanged.
 - **Print.** For any file with content, whatever view you are in. Clicking it prints the normal way; hovering it opens the two sheets. See [Printing](03-editing.md#printing).
   - **Print / Save as PDF...** The whole document, in the palette you are reading it in, or saved as a PDF through the print dialog. Whatever the file is, the whole of it prints, not the part on screen.
   - **Black and white...** The same document on a plain sheet with none of the palette on it. Rules, borders, ticks and underlines are all still drawn, and a code listing keeps its highlighting in weight and slope. **Ctrl+Shift+P** goes straight to it without the menu.
 - **Select all.** Present everywhere but a PDF. Selects the document text in the live surface.
-- **Zoom to.** Always present outside the HTML View (which zooms itself inside its own frame). It opens a submenu of fixed sizes, 50, 75, 90, 100, 125, 150, 175 and 200 percent, plus **Reset zoom**. In a PDF it also has **Fit width** and **Fit page** at the top. The `-` percent `+` control stays at the foot of the pane and is not repeated in the menu.
+- **Zoom to.** Always present outside the HTML View (which zooms itself inside its own frame). It opens a submenu of fixed sizes, 50, 75, 90, 100, 125, 150, 175 and 200 percent, plus **Reset zoom**, with the size in use ticked. In a PDF it also has **Fit width** and **Fit page** at the top. The `-` percent `+` control stays at the foot of the pane and is not repeated in the menu.
 - **Keyboard shortcuts…** Always present. Opens an overlay listing every shortcut, grouped by area. F1 opens the same guide in any mode; ? opens it in Reading. Close with Escape, the × button, or a backdrop click.
 
 #### How the menu shifts by mode
@@ -75,8 +75,30 @@ These are the items you can see, roughly top to bottom. Not all show at once.
 - **Markdown** gets the full Copy submenu (Markdown / HTML / Rich text / Plain text, plus Table as CSV when you right-click a table), the Insert submenu (image, table, Table of Contents), the Alignment submenu, the Math actions, and the two print commands.
 - **Code and text** files get a simpler Copy (**Selection** and **Entire document**), plus Find / Replace and Go to line in their Source view (the minified/binary fallback view has neither, since no editor is mounted there), and the two print commands, which print the full syntax-highlighted listing from either view. No Insert. LaTeX / TeX source counts as prose-like for maths, so it gets the Math actions, but not Insert image (which writes Markdown image syntax).
 - **CSV / TSV** in the table view gets its own grid actions, below.
-- **PDFs** are read-only, so the menu is short: **Copy** (the selection, or **Entire document** for the text of every page), the link set on a link (above), **Print**, **View as hex** (when **Enable the binary inspector** is on), **Open with its program** for the PDF itself, **Open file location** in a separate viewer window, **Zoom to** with **Fit width** and **Fit page**, and **Keyboard shortcuts…**. There is no **Select all**: it would reach only the pages drawn so far, so **Entire document** is the way to take the whole file. On a web or mail link inside a PDF you get **Copy link address** and **Open link in browser**. See [11-pdf.md](11-pdf.md).
-- **Binary files** open in the hex inspector, which carries its own short menu: **Copy** (selection or whole file, as hex bytes or as text), **Find…**, **Go to offset…**, **View as text** to leave the inspector for the normal text view, and **Select all**. With binary editing enabled in settings, the menu also shows **Edit bytes** (or **Stop editing** when editing is active); **Delete** appears while editing mode is on; **Save** appears whenever the file has unsaved changes. No Zoom entry. Any other open file also gets a **View as hex** item in its right-click menu, as long as **Enable the binary inspector** is on (it is by default) -- so you can inspect the raw bytes of a Markdown document, a CSV, or any other file on demand. See [09-binary-inspector.md](09-binary-inspector.md).
+- **Books and PDFs** are read-only and have a reading menu of their own, below.
+- **Binary files** open in the hex inspector, which carries its own short menu: **Copy** (selection or whole file, as hex bytes or as text), **Find…**, **Go to offset…**, **View as text** to leave the inspector for the normal text view, and **Select all**. With binary editing enabled in settings, the menu also shows **Edit bytes** (or **Stop editing** when editing is active); **Delete** appears while editing mode is on; **Save** appears whenever the file has unsaved changes. No Zoom entry. Any other open file also gets a **View as hex** item in its right-click menu, as long as **Enable the binary inspector** is on (it is by default), so you can inspect the raw bytes of a Markdown document, a CSV, or any other file on demand. See [09-binary-inspector.md](09-binary-inspector.md).
+
+### Books and PDFs
+
+A book and a PDF share one menu, in this order. Anything that cannot work for the file on screen is shown greyed rather than left out, so the menu keeps its shape. On a link inside the page the link items above come first, then this menu.
+
+- **Copy.** The selection, or for a PDF **Entire document**, the text of every page.
+- **Find…** Opens the find bar.
+- **Contents** opens the contents drawer. Greyed for a PDF that has no contents of its own, or a locked book.
+- **Go to page…** (a PDF) asks for a page number, the same as Ctrl+G. **Go to chapter** (a book) lists the chapters, with the one you are reading ticked; pick one to go to it.
+- **Pages** (a book): **Two pages**, **One page** or **One long page**, the same choice as the Pages row in Settings.
+- **Page colour** and **Theme**, the same choices as the page colour button on the toolbar (see [10-ebooks.md](10-ebooks.md) and [11-pdf.md](11-pdf.md)). **Palette** is the colours of the rest of the app; the theme is **Auto** (follow Opus), **Light** or **Dark**, and is greyed while a named palette sets it.
+- **Zoom to**, with the size in use ticked, and for a PDF **Fit width** and **Fit page**.
+- **Open in new window** opens the file in its own viewer window at the place you are reading. In the preview pane only.
+- **Open with its program** opens the file in the program Windows has for it, and **Show in Opus** shows it selected in its folder.
+- **Recent books and PDFs**, the books and PDFs on the toolbar's Recent list, with their titles and where you left them.
+- **Print**, holding **Print / Save as PDF...** and **Black and white...**, each of which asks first what to print. Greyed while there is nothing to print, for example a locked book.
+- **View as hex** (when **Enable the binary inspector** is on).
+- **Select all** (a book only; in a PDF it would reach only the pages drawn so far, so use **Copy**, **Entire document**).
+- **More settings…** opens Settings at the Books tab.
+- **Keyboard shortcuts…**
+
+See [10-ebooks.md](10-ebooks.md) and [11-pdf.md](11-pdf.md).
 
 ### CSV and TSV table view
 
@@ -103,7 +125,7 @@ The grid has more on board than the right-click menu shows. The bar above it has
 
 ### Driving the menu from the keyboard
 
-The menu works from the keyboard as well as the mouse. However you open it, the first item takes focus, and from there:
+The menu works from the keyboard as well as the mouse. However you open it, the first item takes focus. Once you press a key the item under focus is ringed, the same ring the toolbar's drop-downs use; until then nothing is ringed, so a menu opened with the mouse shows only the row under the pointer. Moving the pointer onto a row takes the highlight back to the mouse and the ring goes, and focus moves to that row, so the next arrow key carries on from where the pointer is. From the keyboard:
 
 - **Up** and **Down** move between items.
 - **Home** and **End** jump to the first and last item.
@@ -142,4 +164,10 @@ The Save control at the top is a split button: the disk icon on the left is **Sa
 
 So the export entry you see depends on the file: a Markdown document shows **Export as HTML**, a code or text file shows **Export as Plain text**, and the two print commands are there for both. The two export entries never show together.
 
-A book or a PDF is read-only, so the Save button itself is hidden, a printer stands in for the caret, and the menu holds only the two print entries. For a PDF both print the pages as they are in the file; see [Printing](11-pdf.md#printing).
+A book or a PDF is read-only, so the Save button itself is hidden, a printer stands in for the caret, and the menu holds only the two print entries. Each asks first what to print; see [Printing a book](10-ebooks.md#printing) and [Printing a PDF](11-pdf.md#printing).
+
+## The other drop-downs on the toolbars
+
+Every drop-down on the two toolbars has the same look: the bar's own colour and rim, rounded rows, and a column on the left where a tick marks the choice in use. That covers the Save menu, **Recent files**, the zoom sizes and the page colour panel for a book or a PDF, the heading, case and alignment lists on the editing toolbar (hold the button), and the list of earlier versions you get by holding Undo or Redo. Each one opens under its button, or above it when there is more room there, and scrolls if the pane is too short to show it whole. The arrow keys move through it, **Home** and **End** jump to either end, **Right** opens a sub-list such as Print and **Left** leaves it, and **Escape** closes it and puts the focus back on its button. As on the right-click menu, one row is marked at a time: the ring shows once you use the keys, and moving the pointer onto a row takes the mark back to the mouse. An arrow key pressed while the pointer rests on a row starts from that row.
+
+**Recent files** lists the files you opened last, newest first, leaving out the one on screen. A book or a PDF shows its kind, its title where the file has one, its file name and where you left it (the book's percent, the PDF's page) while **Remember where you stopped** is on. With a book or a PDF open, books and PDFs come first under their own heading and the other files follow under theirs.

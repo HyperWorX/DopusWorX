@@ -3,9 +3,10 @@
 DopusWorX is file-type aware. When you open a file it works out what kind of
 document it is and picks the right view, so you never land in a mode that makes
 no sense for the content. A code file opens straight into an editable source
-view; a Markdown file opens in Reading mode by default (configurable, and DopusWorX can remember the view you last used per file -- see [Which view a file opens in](03-editing.md#which-view-a-file-opens-in)) with Live and Source a click away; a
-CSV opens as a grid; an HTML file renders as a page. This page documents exactly
-which extensions map to which view and how each view behaves.
+view; a Markdown file opens in Reading mode by default (configurable, and DopusWorX can remember the view you last used per file; see [Which view a file opens in](03-editing.md#which-view-a-file-opens-in)) with Live and Source a click away; a
+CSV opens as a grid; an HTML file renders as a page; an e-book opens as a book
+and a PDF in the PDF view. This page documents exactly which extensions map to
+which view and how each view behaves.
 
 ## How a file's kind is decided
 
@@ -16,7 +17,7 @@ The native plugin (the part that lives inside Directory Opus) decides a coarse
 extension-first:
 
 - the Markdown extensions become kind `markdown`
-- `.html`, `.htm` become kind `html`; `.xhtml` is also mapped to the `html` kind if it is handled (it is not in the default handled set -- add it as a custom type in the File types panel to activate it)
+- `.html`, `.htm` become kind `html`; `.xhtml` is also mapped to the `html` kind if it is handled (it is not in the default handled set; add it as a custom type in the File types panel to activate it)
 - `.epub` becomes kind `epub`
 - `.pdf` becomes kind `pdf`
 - anything else in the handled set becomes kind `code`
@@ -30,7 +31,7 @@ or Binary in **Settings > File types**, that choice decides the view. So mapping
 Plain text to Markdown makes `.txt`, `.text` and `.log` files open as Markdown
 documents, with Reading, Live and Source, exactly as a `.md` file would. Picking
 a syntax grammar instead (Python, YAML and so on) only changes the colouring, as
-it always has -- those files stay in the source view. Pressing Apply in the File
+it always has, and those files stay in the source view. Pressing Apply in the File
 types panel takes effect on the open file straight away; there is no need to
 close and reopen it.
 
@@ -79,8 +80,8 @@ the dedicated grid.
 Extensions: `.md`, `.markdown`, `.mdown`, `.mkd`, `.mkdn`, `.mdwn`.
 
 Markdown is the richest format. The toolbar offers three modes, defaulting to
-Reading (configurable, and DopusWorX can remember the view you last used per file
--- see [Which view a file opens in](03-editing.md#which-view-a-file-opens-in)):
+Reading (configurable, and DopusWorX can remember the view you last used per file;
+see [Which view a file opens in](03-editing.md#which-view-a-file-opens-in)):
 
 - **Reading** renders the document fully as read-only HTML. Task-list
   checkboxes are clickable here, and ticking one writes the `[ ]` / `[x]` back
@@ -99,23 +100,37 @@ display maths (`$...$` / `$$...$$`), and Obsidian-style wikilinks and embeds.
 Output is sanitised with a strict allowlist before it reaches the page.
 
 Inside that allowlist a document may use the HTML people usually type by
-hand: inline `style` (one declaration at a time, with anything that could
-fetch, cover the viewer's chrome or change behaviour filtered out), inline
-SVG (shapes, paths, text, gradients and clip paths; no `foreignObject`, no
-script, external references refused), `<video>`, `<audio>`, `<picture>`,
-`<source>` and `<track>` (shown with controls, `preload="none"`, autoplay
-stripped, remote URLs gated through Allow remote images), `<button>` and
-`<label>` as inert elements, `<dialog>` as an inline box, MathML
-presentation, and image maps with the same link handling as a plain `<a>`.
-A link to a local file opens in DopusWorX if DopusWorX can show it. Otherwise
-an ordinary document opens in its own program, and anything else (a program,
-a script, a shortcut) is shown selected in its folder in Opus. See
-[Opening links](03-editing.md#opening-links) for the details.
+hand: inline `style` (see below), inline SVG (shapes, paths, text, gradients
+and clip paths; no `foreignObject`, no script, external references refused),
+`<video>`, `<audio>`, `<picture>`, `<source>` and `<track>` (shown with
+controls, `preload="none"`, autoplay stripped, remote URLs gated through Allow
+remote images), `<button>` and `<label>` as inert elements, `<dialog>` as an
+inline box, MathML presentation, and image maps with the same link handling as
+a plain `<a>`.
+
+An inline `style` is checked one declaration at a time. Anything in it that
+would load something, such as a `url()`, is dropped, with one exception: a
+background picture from a file on your own disk shows. A background from the
+internet never loads from a style, whatever Allow remote images says, because a
+style loads without a click. A declaration that could cover the viewer's
+toolbar or change how the page behaves is dropped as well (a fixed or sticky
+position, a `z-index` above 10, a large negative margin, a custom property),
+and a styled box that could still reach past its own edges is clipped to the
+page.
+
+A link to a local file opens in DopusWorX if DopusWorX can show it, and that
+includes a PDF while the PDF type is still off in File types. Otherwise an ordinary
+document opens in its own program, and anything else (a program, a script, a
+shortcut) is never run: it is shown selected in its folder in Opus. Ctrl+click
+opens a link in a new viewer window, and right-clicking a link to a file gives
+you the link menu (open here, in a new window or in its program, show it in
+Opus, copy its path). See [Opening links](03-editing.md#opening-links) for the
+details.
 
 A YAML frontmatter block at the top of a file (a `---` fence, `key: value` lines,
 closing `---`) is recognised and kept out of the rendered document. Reading hides
 it entirely; Live hides it until you move your cursor into it, when the raw YAML
-returns for editing -- move away and it hides again; Source shows it as written.
+returns for editing, and hides again when you move away; Source shows it as written.
 One key is special: `banner:` takes an image path or URL and renders it as a
 banner strip above the first heading in Reading and Live. See
 [Frontmatter and the banner image](03-editing.md#frontmatter-and-the-banner-image)
@@ -236,12 +251,12 @@ Markdown.
 
 ### Minified and binary files
 
-A file containing an extremely long single line (100,000 characters or more --
+A file containing an extremely long single line (100,000 characters or more,
 typically minified output or single-line JSON) is not run through the live editor,
 which would stall on it. It falls back to a static, read-only view, shown as raw
 text with a note that highlighting and editing are off. The note offers two ways out:
 
-- **Format** (for file types DopusWorX can pretty-print - JSON today) adds the
+- **Format** (for file types DopusWorX can pretty-print, which is JSON today) adds the
   line breaks back, turning the one-line blob into a normal readable, highlighted,
   editable file. It is an ordinary edit: the file is marked dirty and nothing is
   written to disk until you save. The same action is on the right-click menu as
@@ -285,7 +300,11 @@ HTML files have two modes:
   opaque origin with no access to DopusWorX, your profile, cookies or storage,
   and blocks top navigation, popups and form submission. A web or mail link in
   the page opens in your browser or mail program when you click it, one address
-  per click; the page's own scripts cannot open anything by themselves.
+  per click; the page's own scripts cannot open anything by themselves. When a
+  page tries to go to a site on its own, it stays where it is and a notice names
+  the site, such as *This page asked to open example.com.*, with an **Open**
+  button that opens it in your browser. A page that keeps trying to leave by
+  itself is shown with its scripts off until you refresh it or open it again.
 - **Source** is the raw markup in a highlighted, editable editor.
 
 Click Source a second time for a **split**: Source on the left, the rendered
@@ -304,6 +323,21 @@ forms, inputs, event handlers and external link / base / meta tags are stripped.
 <td align="center"><b>View / Source split</b></td>
 </tr>
 </table>
+
+## E-books and PDFs
+
+Extensions: `.epub`, `.pdf`.
+
+Both open in a read-only view drawn from the file's bytes, so the toolbar shows
+no mode tabs and there is no Source view. An e-book opens on its title page and
+reads a page at a time, with a contents list, a chapter pill and footnotes; see
+[10-ebooks.md](10-ebooks.md). A PDF shows its pages one under the other, with
+a page pill, a contents list, find, zoom and printing; see
+[11-pdf.md](11-pdf.md). The PDF type is off until you turn it on in the File
+types panel (see [Turning PDFs on](11-pdf.md#turning-pdfs-on)). DopusWorX does
+not show a PDF over 100 MB, so a link to one opens it with its own program.
+While the binary inspector is on, **View as hex** on the right-click menu shows
+either kind as bytes.
 
 ## JSON, plain text, logs and other kinds
 
@@ -324,22 +358,27 @@ rendered mode.
 
 Settings has a **File types** tab that controls which types
 DopusWorX handles and how they open. The panel lists one row per supported type
-group (Markdown, HTML, plain text, Binary, and every code language), each with three
-checkboxes:
+group (Markdown, HTML, E-book, PDF, plain text, Binary, and every code
+language), each with three checkboxes:
 
 <div align="center"><img src="images/file-types-panel.png" width="560" alt="The File types panel: one row per type group with nested Pane, DOpus and Explorer tick columns, a Highlight Grammar dropdown per row, and the Apply file associations button above the grid"></div>
 
-- **Pane** - the type previews in the DopusWorX viewer pane while you browse.
+- **Pane**: the type previews in the DopusWorX viewer pane while you browse.
   Double-click is left alone, so a script still runs on double-click. A newly
-  added type takes effect after an Opus restart.
-- **DOpus** - Pane, plus double-clicking the file inside Directory Opus opens it
+  added type takes effect after an Opus restart. On the PDF row this takes over
+  from the PDF preview Opus gives you itself: Opus's Documents plugin is asked
+  before DopusWorX, so Apply file associations tells it to leave PDFs alone,
+  and unticking Pane and applying again hands PDFs back to it. See
+  [Turning PDFs on](11-pdf.md#turning-pdfs-on).
+- **DOpus**: Pane, plus double-clicking the file inside Directory Opus opens it
   in the DopusWorX windowed viewer (no registry change).
-- **Explorer** - DOpus, plus a Windows association so double-clicking the file in
+- **Explorer**: DOpus, plus a Windows association so double-clicking the file in
   Windows Explorer opens DopusWorX even when Directory Opus is closed. This writes
   Windows Explorer associations and changes the system registry. Windows can keep
-  its own app for some types (it protects PDF); Settings names them the next time
-  you open it after the restart, with a button that opens Windows Default apps so
-  you can pick DopusWorX there.
+  its own app for some types (it protects PDF, for one). When it does, Settings
+  names them the next time you open it after Opus has restarted, and shows an
+  **Open Windows Default apps** button beside the other file-type buttons, which
+  takes you to the Windows page where you can pick DopusWorX by hand.
 
 The three columns nest: Pane < DOpus < Explorer. Ticking a higher tier ticks the
 ones below it, and unticking a lower tier clears the ones above it. Header
@@ -353,18 +392,21 @@ Pick a **language** (Python, YAML, C++, and the rest) and you change the syntax
 colouring only. The file still opens in the source view; `.tpl` as C++ just means
 C++ colours.
 
-Pick a **view** -- Markdown, HTML, CSV or Binary, which sit at the top of the
-list -- and you change how the file is presented. Setting Plain text to Markdown
+Pick a **view** (Markdown, HTML, CSV / TSV or Binary, which sit among the
+languages in alphabetical order) and you change how the file is presented.
+Setting Plain text to Markdown
 makes `.txt`, `.text` and `.log` open as Markdown documents with Reading, Live
 and Source, the same as a `.md` file. This is the setting to use if you keep
 notes in `.txt` files and want them rendered.
 
-The Binary row is an exception -- it shows an inert **hex** marker rather than a
+The Binary row is an exception: it shows an inert **hex** marker rather than a
 picker, because binary files have no syntax grammar and open directly in the hex
 inspector. The E-book and PDF rows show a `book` and a `pdf` marker the same
-way, since each opens in its own view. A grammar change is saved with the normal Apply (it does not need
-Apply file associations) and takes effect on an already-open file immediately,
-and a single "reset all" link puts every row back to its default.
+way, since each opens in its own view, and neither view is in the dropdown, so
+no other type can be set to open as a book or a PDF. A grammar change is saved
+with the normal Apply (it does not need Apply file associations) and takes
+effect on an already-open file immediately, and a single **Reset all** link
+puts every row back to its default.
 
 The **Binary** group (`.bin`, `.dat`, `.exe`, `.dll`, `.wasm`, `.iso`, fonts, and
 related blob types) defaults to **Pane** only, so selecting one of these files
@@ -384,9 +426,10 @@ strips the blocked extensions from the saved ticks straight away. The
 DopusWorX double-click redirects an older version wrote still sit in the
 registry, so a separate confirm appears with the lead *DopusWorX found file
 associations from an earlier version that this version will not keep. Clean
-them up now:* and a **Clean up** button. Pressing it closes Opus to apply and
-restarts it, and each affected type goes back to the handler your system had
-before DopusWorX touched it. Dismissing leaves the redirects alone and the
+them up now:* and a **Clean up** button. Pressing it saves the cleaned ticks
+first, then closes Opus to apply and restarts it, and each affected type goes
+back to the handler your system had before DopusWorX touched it. Dismissing
+leaves the redirects alone and the
 prompt returns the next time you open Settings, unless you press the footer
 **Apply** first: that saves the cleaned ticks, so the strip has nothing to
 raise on the next open.
@@ -416,25 +459,33 @@ The two save buttons commit different things:
   nothing).
 - **Apply file associations** commits the Pane, DOpus and Explorer ticks and your
   custom types, writes the actual double-click handlers, and keeps your choices.
-  This is the step that makes a column change or a new type stick across exits.
+  It also saves every other change waiting in the dialog, as the main Apply
+  would. This is the step that makes a column change or a new type stick across
+  exits.
 
 In short: change a grammar and press Apply; change a column or add a type and
 press Apply file associations.
 
+Apply file associations first shows what it is about to do and waits for you to
+confirm. It then asks for administrator rights, and because applying restarts
+the Opus integration, Directory Opus closes to apply and restarts on its own, so
+finish what you are doing first. Refuse the administrator prompt and nothing
+changes; Settings says the run was cancelled. Anything Windows refused is
+named in the log in your DopusWorX settings folder.
+
 Both registry-touching actions are reversible. The first time DopusWorX touches
 a type it captures your original setup, so unticking later restores it. A
 separate **Back up registry...** button exports the affected keys to a folder you
-choose without making any changes. Because applying associations restarts the
-Opus integration, Directory Opus closes to apply and then asks whether to
-restart.
+choose without making any changes, and **Restore registry backup...** puts the
+file associations saved in one of those backups back, undoing later changes.
 
 The handled-extension list lives in `settings.json` under `fileAssociations`. Four
-`;`-separated keys hold the extension lists - `handledExts`, `dblClickOpusExts`,
-`dblClickWinExts` and `customExts` - and a fifth key, `langOverrides`, carries the
+`;`-separated keys hold the extension lists (`handledExts`, `dblClickOpusExts`,
+`dblClickWinExts` and `customExts`), and a fifth key, `langOverrides`, carries the
 Highlight Grammar mappings. When the four extension-list keys are empty the
 settings panel seeds every type with the Pane column ticked, except PDF, which
 starts off. The DOpus column (in-Opus double-click) is also
-ticked by default for every type that cannot execute on double-click -- so scripts
+ticked by default for every type that cannot execute on double-click. Scripts
 (`.bat`, `.cmd`, `.ps1`, `.py`, `.rb`, `.pl`, `.js`, `.vbs`, `.ahk`),
 MATLAB/Mathematica files (`.m`, `.nb`, `.wl`, `.wls`), e-books (`.epub`), and
 binary types all default to Pane preview only, while document types (Markdown,

@@ -10,7 +10,16 @@ the toolbar drops everything that edits or saves text: undo, redo, wrap, the
 word count and the encoding readout. The Save menu keeps only its Print
 entries, and shows a printer in place of its caret. In front of find the
 toolbar has the zoom and a page colour button, described under
-[Zoom and fit](#zoom-and-fit) and [Page colour](#page-colour).
+[Zoom and fit](#zoom-and-fit) and [Page colour](#page-colour). Its **Recent
+files** button puts recent books and PDFs first, with their titles and the
+page you left each at.
+
+Right-click a page for the reading menu a book has too: **Copy**, **Find...**,
+**Contents** (greyed when the PDF has none), **Go to page...**, **Page
+colour**, **Theme**, **Zoom to**, **Open in new window** (in the pane),
+**Open with its program**, **Show in Opus**, **Recent books and PDFs**,
+**Print**, **View as hex**, **More settings...** and **Keyboard shortcuts...**.
+The whole menu is in [06-context-menus.md](06-context-menus.md#books-and-pdfs).
 
 ## Turning PDFs on
 
@@ -24,12 +33,12 @@ Opus starts the viewer pane shows PDFs in DopusWorX in place of Opus's own PDF
 preview. That preview comes from Opus's Documents plugin, which Opus asks
 before DopusWorX, so Apply tells it to leave PDFs alone; untick **Pane** and
 Apply again and PDFs go back to it. Nothing else in that plugin changes, and a
-copy of its settings from before the first change is kept in the DopusWorX
-settings folder. If the pane still shows another preview after the restart,
+copy of its settings from before the first change is kept as `Docs.oxc.bak` in
+the `fileassoc-baseline` folder inside the DopusWorX settings folder
+(`%APPDATA%\HyperWorX\DopusWorX`). If the pane still shows another preview after the restart,
 the order of viewer plugins in Opus decides which one the pane uses. **DOpus**
 stays off unless you tick it as well, so a double-click still opens the PDF
-reader you already use. A PDF over 100 MB stays with Opus whatever the row
-says.
+reader you already use. DopusWorX does not show a PDF over 100 MB.
 
 Ticking **Explorer** asks Windows to open PDFs in DopusWorX too. Windows
 protects its choice of PDF app and may keep its own. When it does, Settings
@@ -73,7 +82,8 @@ button on the pill switches between **Fit page** and **Fit width**. A hairline
 along the top of the pane shows how far down the file you are.
 
 The keys, the same as the **Page up / down, first / last page** row in the
-shortcut guide:
+shortcut guide (F1). They act on the page, so a key pressed on an open menu
+or a toolbar button stays with that:
 
 - **Page Down** and **Page Up** go to the next and previous page while a whole
   page fits on the screen. When a page is taller than the pane they scroll, as
@@ -96,8 +106,10 @@ to** also has **Fit width** and **Fit page** at the top. A pinch on a touch
 screen zooms the pages too. The pages are drawn again at the new size, so type
 stays sharp rather than being stretched.
 
-In a pane narrower than about 520 pixels the toolbar leaves out minus and
-plus and keeps the figure and the page colour button.
+In a narrow pane the toolbar gives up room in three steps. Under about 520
+pixels minus and plus go; under 400 the zoom figure goes too, so Print and
+Settings stay on the bar; under 340 the whole zoom and page colour group goes.
+The right-click menu keeps all of them at any width.
 
 ## Page colour
 
@@ -107,11 +119,11 @@ and the ink a PDF is shown in:
 | Choice | What it does |
 | --- | --- |
 | **As printed** | The colours in the file, usually black on white. |
-| **Match the theme** | The default. The page and text colours of the rest of the app, light or dark. On a dark theme the page turns dark and the type light. |
+| **Palette** | The default. The page and text colours of the rest of the app, light or dark. On a dark theme the page turns dark and the type light. |
 | **Same as books** | The **Page colour** chosen for books on the same tab. |
 | **Paper** | A warm off-white page with dark ink. |
 | **Sepia** | A deeper cream page with brown ink. |
-| **Grey** | A mid-grey page with light ink. |
+| **Grey** | A dark grey page with light ink. |
 | **Night** | A near-black page with soft light ink. |
 | **Black** | A black page with grey ink. |
 
@@ -120,15 +132,17 @@ page is never shown as a negative. A PDF prints as printed unless you choose
 otherwise when you print (see [Printing](#printing)).
 
 The half-filled circle beside the zoom on the toolbar opens a panel of the
-same colours as round swatches, each showing the page with **Aa** in its ink,
-the one in use ringed, so the page can change colour while you read, at the
-place you are; a pick is saved as this setting. Under them, **Theme** is a
-switch of three, **Opus**, **Light** and **Dark**, that sets the whole app to
-follow Opus or to light or dark, the same as the Default Auto, Default Light
-and Default Dark palettes in Settings. A named palette sets light or dark
-itself, so while one is in use the switch is greyed. The arrow keys move
-through the panel, Enter picks, and Escape or a click elsewhere closes it. The
-right-click menu has both lists, as **Page colour** and **Theme**.
+same colours as round swatches, each showing the page with **Aa** in its ink
+(**As printed** shows a printer), the one in use ringed, so the page can
+change colour while you read, at the place you are; a pick is saved as this
+setting. Under them, **Theme** is a switch of three, **Auto**, **Light** and
+**Dark**: Auto follows Opus, the same as the Default Auto, Default Light and
+Default Dark palettes in Settings. A named palette sets light or dark itself,
+so while one is in use the switch is greyed. **More settings...** at the foot
+opens the Books tab. The arrow keys move through the panel, Enter picks, and
+Escape or a click elsewhere closes it. The right-click menu has both lists,
+as **Page colour** and **Theme**, and the **PDFs** card in Settings shows the
+same colours as tiles.
 
 ## Copying text
 
@@ -144,12 +158,15 @@ drawn so far, so the right-click menu has no **Select all** for a PDF; use
 **Ctrl+F**, the find button on the toolbar or **Find...** on the right-click
 menu opens the find bar and searches every page, including the ones not
 drawn yet. Match case, whole word and regular expression all work; there is no
-replace. The count reads like 3 / 10, and the bar says what it is doing:
+replace. Whole word knows where words end in scripts written without spaces,
+such as Thai, Chinese and Japanese, and in Arabic. The count reads like 3 / 10, and the bar says what it is doing:
 
 | Shown | Meaning |
 | --- | --- |
 | searching | Still going through the pages. |
 | no matches | Nothing in the file matches. |
+| 3 / 10, 2 pages not searched | Some pages did not give up their text in time, even when asked a second time, so the count leaves them out. |
+| no matches, 2 pages could not be searched | The same, with nothing found on the pages that were searched. |
 | no text to search | The PDF has no text, only pictures of pages, as a scan does. There is no text recognition. |
 | bad regex | The regular expression cannot be read. |
 | too long to search for | More than 1000 characters were typed. |
@@ -172,9 +189,10 @@ Nothing in the file can follow a link on its own.
   A file link is followed when it is a drive path, a `file:` address or a path
   relative to the PDF; one to a network share, or one that goes up a folder
   with `..`, does nothing.
-- **Ctrl+click** on a link to a file opens it in a new DopusWorX viewer window,
-  at the page the link names. A PDF opens that way even while the PDF row is
-  off. A Ctrl+click on a link to a place in the same file opens the file in a
+- **Ctrl+click** on a link to a file DopusWorX can show opens it in a new
+  DopusWorX viewer window, at the page the link names; any other file goes
+  the way a plain click sends it. A PDF opens that way even while the PDF row
+  is off. A middle click does the same as Ctrl+click. A Ctrl+click on a link to a place in the same file opens the file in a
   new window at that page. A web or mail link opens in your browser or mail
   program either way.
 
@@ -212,8 +230,8 @@ Ctrl+click opens it in a new window.
 
 ## Printing
 
-Print a PDF with **Ctrl+P**, **Print** in the Save menu, or **Print** on the
-right-click menu. First a **Print** box asks what to print:
+Print a PDF with **Ctrl+P**, the Print button on the toolbar, or **Print** on
+the right-click menu. First a **Print** box asks what to print:
 
 | Row | Choices |
 | --- | --- |
@@ -231,9 +249,14 @@ while the pages are prepared; **Cancel** or Escape stops it.
 The pages go to the printer as pictures, so **Save as PDF** in the print
 dialog makes a PDF of pictures, not of text.
 
-Up to 200 pages print at once. Asking for more says so in the box and offers
-the range `1-200` in their place. A page that cannot be drawn prints as a
-sheet saying so. A print started from outside DopusWorX's own print commands
+How many pages print at once depends on the quality: about 200 pages of
+Letter or A4 size at **Standard**, about 50 at **High**, fewer for larger
+pages. When the file has more pages than that, a line under **Quality** gives
+the number for the file and the quality chosen. Choosing **All** for a longer file says so in the box and
+offers the range `1-200` (or the number that fits) in its place; a typed
+range over the limit is refused with the same message. A second print started
+while one is being prepared ends the first. A page that cannot be drawn
+prints as a sheet saying so. A print started from outside DopusWorX's own print commands
 gets a sheet saying where to print a PDF from.
 
 ## Protected PDFs
@@ -241,7 +264,9 @@ gets a sheet saying where to print a PDF from.
 A PDF with a password asks for it before it opens. A wrong one gets **That
 password did not open it. Try again.** Cancel, or Escape, leaves the file
 unopened with a card saying so and three buttons: **Type the password**, **Open
-with its program** and **Show in Opus**.
+with its program** and **Show in Opus**. The password card itself is the same
+card as the others, with the field, **Open**, **Cancel** and those two
+buttons.
 
 ## When a PDF does not open
 
@@ -265,13 +290,13 @@ changes, up to three tries in all.
 If the viewer itself stops while showing a PDF, for example by running out of
 memory on a huge file, it is started again and says **The viewer stopped while
 showing this file and was started again.** If it stops again on the same file
-within two minutes, the PDF is not opened a third time and the too-large card
-shows instead.
+within two minutes, the PDF is not opened a third time; a card says **This PDF
+stopped the viewer twice, so it has not been opened again.**
 
 ## When the file changes
 
 If another program changes an open PDF, it reloads at the same place and a
-note says **Reloaded - file changed on disk**. There is nothing unsaved in a
+note says **The file changed on disk, so it was reloaded.** There is nothing unsaved in a
 PDF view, so there is no offer to save a copy first.
 
 ## View as hex
@@ -291,5 +316,9 @@ the file as text, since a PDF always opens in its own view. See
 - The usual size limit applies: a PDF over 100 MB is not shown.
 - Only the first 20,000 pages of a very long PDF are shown, with a note saying
   so.
-- Printing from here takes up to 200 pages at a time, and the sheets are
-  pictures of the pages.
+- Printing from here takes about 200 pages at a time at Standard quality and
+  about 50 at High, and the sheets are pictures of the pages.
+- A contents list longer than 5,000 entries or deeper than 64 levels shows
+  what fits, with **Only part of the contents can be shown.** at the end.
+- A page the file is slow to give up is left after 15 seconds and shows as one
+  that could not be drawn.

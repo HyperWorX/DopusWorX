@@ -131,10 +131,10 @@ The order is: DopusWorX if it can show the file, otherwise a document opens in i
 
 ## Palettes
 - 34 built-in palettes, dark and light, from Dracula and Nord to the signature ProWorX, GloWorX and NibWorX.
-- **Directory Opus** takes your Opus colours and fonts; **GitHub Web** shows a page the way github.com does.
+- **Directory Opus** takes your Opus colours and fonts; GitHub Web Light and Dark show a page the way github.com does.
 <details><summary>More on palettes</summary>
 
-By default the palette follows the Opus pane background; you can pin one instead. **GitHub Web Light** and **GitHub Web Dark** lay a page out like a github.com README, so you can see it before you push. On the Appearance tab any colour can be set over the palette, down to each heading level, and **Save...** keeps the result as your own theme. [Palettes](docs/07-palettes.md) has a card for nearly every one.
+By default the palette follows the Opus pane background; you can pin one instead. **GitHub Web Light** and **GitHub Web Dark** lay a page out like a github.com README, so you can see it before you push. On the Appearance tab any colour can be set over the palette, down to each heading level, and **Save...** keeps the result as your own theme. [Palettes](docs/07-palettes.md) has a card for each built-in one.
 
 </details>
 

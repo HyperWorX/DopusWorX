@@ -10,15 +10,22 @@ The book view is read-only, so the mode tabs along the top are not shown. EPUB
 2 and EPUB 3 both work.
 
 The toolbar has a zoom of its own for a book: minus and plus, and between them
-the zoom figure, which opens a list of sizes and **Reset zoom**. Ctrl+plus,
-Ctrl+minus and Ctrl+0 zoom as well. The half-filled circle beside it opens a
-panel in the toolbar's own colours: **Page colour**, the same six as the
-setting below as round swatches showing each page with **Aa** in its ink, and
-**Theme**, a switch of three that sets the whole app to follow Opus, or to
-light or dark (greyed while a named palette sets it). A pick there is saved
-as the setting. The right-click menu has **Page colour** and **Theme** under
-**Pages**, and **Find...** near the top. In a narrow pane the toolbar leaves
-out minus and plus and keeps the zoom figure and the circle.
+the zoom figure, which opens a list of sizes, the one in use ticked, and
+**Reset zoom**. Ctrl+plus, Ctrl+minus and Ctrl+0 zoom as well. The
+half-filled circle beside it opens a panel in the toolbar's own colours:
+**Page colour**, the same six as the setting below as round swatches showing
+each page with **Aa** in its ink (**Palette** is the colours of the rest of
+the app), and **Theme**, a switch of three: **Auto**, which follows Opus,
+**Light** and **Dark** (greyed while a named palette sets it). A pick there
+is saved as the setting, and **More settings...** at the foot of the panel
+opens the Books tab. The toolbar's **Recent files** button puts recent books
+and PDFs first, with their titles and how far you read; see
+[06-context-menus.md](06-context-menus.md).
+
+In a narrow pane the toolbar gives up room in three steps. Under about 520
+pixels minus and plus go; under 400 the zoom figure goes too, so Print and
+Settings stay on the bar; under 340 the whole zoom and page colour group goes.
+The right-click menu keeps all of them at any width.
 
 ## Opening a book
 
@@ -62,9 +69,15 @@ With indented paragraphs, the paragraph a chapter opens with, after its
 heading, starts at the left edge, the way printed books open a chapter.
 **Flush chapter opening** in Settings turns that off.
 
-Right-click the book for a **Pages** submenu: **Two pages**, **One page** and
-**One long page**. It is the same choice as **Pages** in Settings, so the
-dialog follows it and the next book opens the same way.
+Right-click the book for its reading menu: **Find...**, **Contents**, **Go
+to chapter** (the chapter you are in ticked), **Pages**, **Page colour**,
+**Theme**, **Zoom to**, **Open in new window** (in the pane), **Open with its
+program**, **Show in Opus**, **Recent books and PDFs**, **Print**, **View as
+hex** and **Select all**; the whole menu is in
+[06-context-menus.md](06-context-menus.md#books-and-pdfs). **Pages** offers
+**Two pages**, **One page** and **One long page**. It is the same choice as
+**Pages** in Settings, so the dialog follows it and the next book opens the
+same way.
 
 Pictures inside the book are shown in place. A book cannot load anything from
 the internet and cannot run scripts, so what reaches the page is what is
@@ -154,10 +167,15 @@ the top right corner opens the book in a window of its own at the same place.
 
 ## Find
 
-**Ctrl+F** searches the whole book once it has finished loading, not just the
+**Ctrl+F**, the find button on the toolbar or **Find...** on the right-click
+menu searches the whole book once it has finished loading, not just the
 chapter on screen. The reading time on the title page is the sign the load
 has finished; wait for it to appear before searching if you want every
-match.
+match. Find searches the book's own words only: the buttons and the line of
+facts on the title page, the percentages in the contents and the view's other
+labels are passed over, and so are the hidden copies the view makes to
+measure a line and to turn a page, so each match is in the text you are
+reading.
 
 ## Printing
 
@@ -168,18 +186,21 @@ off.
 
 Before the print dialog a **Print** box asks what to print. **Chapters** is
 **Whole book**, **Current chapter** (once you are past the title page), or
-**Chosen chapters**, which lists the chapters to tick. **Colour** is
-**Palette colours**, the colours of the rest of the app, or **Black and
-white**. The choices are kept for the next print, and **Black and white...**
-opens the box with **Black and white** chosen for that print only. The print
-dialog that follows has the printer, copies, paper and orientation.
+**Chosen chapters**, which lists the chapters to tick. **Colour** is **As
+shown on screen**, in the page colour you read in, or **Black and white**.
+The choices are kept for the next print, and **Black and white...** opens the
+box with **Black and white** chosen for that print only. The print dialog
+that follows has the printer, copies, paper and orientation. A book with
+nothing to print, a locked one for example, says so instead, and **Print** is
+greyed on its right-click menu.
 
 Pictures are loaded as you come near them, and the rest carry on loading in
-the background. The background loading stops once about 32 MiB of pictures
-has been fetched; pictures the reader comes near still load past that, but
-the rest of the book's pictures are no longer fetched up front. Only loaded
-pictures print, so in a heavily illustrated book turn or scroll through the
-passages whose illustrations you want on the sheet before printing.
+the background until about 32 MiB of them has been read. A book holds at
+most about 128 MiB of pictures at once: past that, the ones furthest from the
+page you are on are let go, their space on the page kept, and they come back
+as you return to them. A file that only claims to be a picture is not shown.
+Printing reads every picture in the chapters being printed, so none has to
+be looked at first.
 
 ## Copy-protected books
 
@@ -224,7 +245,7 @@ Nothing is saved until **Apply**.
 | **Book** | The defaults: Sitka Text at 118%, Comfortable spacing, indented and justified paragraphs with a flush chapter opening, a Paper page, a medium line. |
 | **Classic** | Palatino at 108% on Sepia, with Book spacing. |
 | **Large print** | Georgia at 130%, Relaxed spacing, a gap between paragraphs, ragged lines with no hyphens, a short line and wide margins, in the palette's colours. |
-| **Night** | Georgia at 105% on the Night page. |
+| **Night** | Georgia at 105% on the Night page, with Book spacing. |
 | **Plain** | The document's own type: the Body font at its own size and line height, a gap between paragraphs, ragged lines, the book's own styling ignored, the palette's colours and a line that follows the page width. |
 
 | Setting | What it does |
@@ -251,19 +272,16 @@ Nothing is saved until **Apply**.
 | **Remember where you stopped** | On by default. Keeps a bookmark per book at the page you last had open and offers **Continue reading** on return. A book still opens on its title page either way. Off stops new places being recorded and the title page offers only **Start reading**; places already saved are kept and come back if the setting is turned on again. It covers PDFs too: on, a PDF opens again at the page, the place on it and the zoom you left it at; off, it opens at its first page, fitted to the width. |
 | **Reading progress** | What the chapter pill shows: **Percentage** (the default), **Time left in chapter** or **Time left in book**, worked out at 230 words a minute. **Off** hides the progress line across the top and the figures on the pill, on each contents row and on **Continue reading**. The pill with the chapter name and its arrows stays, and so do the reading time and the time left in the contents. |
 
-A settings file from an earlier build keeps its choices: **Book layout** and
-**Page view** come across as **Pages**, and the earlier progress tick box,
-typeface names, text sizes and line spacings as today's rows.
-
 ### PDFs
 
-The last card has one row for PDFs, **Page colour**: **As printed**, **Match
-the theme** (the default), **Same as books**, which borrows the **Page
-colour** on the **Text and page** card, or one of the book colours
-**Paper**, **Sepia**, **Grey**, **Night** and **Black**. Pictures in a PDF keep their own
-colours, and a PDF prints as printed unless another colour is chosen when it
-is printed. Turning PDFs on is on the **File
-types** tab, not here; see [11-pdf.md](11-pdf.md).
+The last card has one row for PDFs, **Page colour**, as tiles like the books'
+one: **As printed** (a printer on the tile), **Palette** (the default),
+**Same as books**, whose tile shows and follows the **Page colour** on the
+**Text and page** card, and the book colours **Paper**, **Sepia**, **Grey**,
+**Night** and **Black**. Pictures in a PDF keep their own colours, and a PDF
+prints as printed unless another colour is chosen when it is printed.
+Turning PDFs on is on the **File types** tab, not here; see
+[11-pdf.md](11-pdf.md).
 
 ## File types setting
 
@@ -318,4 +336,12 @@ Opus itself, so finish any other changes in the dialog first.
 - Footnotes the book keeps out of the running text always open in the
   popup, even when **Footnotes** is set to **Jump to the note**, since
   there is nowhere on the page to jump to.
-- The usual size limit applies: files larger than 100 MiB cannot be loaded.
+- The usual size limit applies: a book over 100 MB is not shown.
+- A book that stops the viewer twice running is not opened again; a notice
+  says so, with **Open with its program** and **Show in Opus**.
+- A damaged file, or one that is not an EPUB inside, shows **This file could
+  not be opened as a book.** in its place, and a book that fails to read any
+  other way shows **This book could not be read.** Both have **Open with its
+  program** and **Show in Opus** under them, as does the notice when the file
+  itself cannot be had (missing, locked by another program, or a cloud file
+  not on this PC yet).
