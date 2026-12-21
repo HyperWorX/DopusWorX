@@ -8,7 +8,7 @@ Maths renders by default. There is nothing to switch on: open or edit a note and
 
 Settings &middot; Markdown &middot; Maths &middot; **Render maths**.
 
-Render maths is on out of the box. You only come here if you want to turn maths off altogether, in which case an equation just shows its raw text: `$x^2$` stays as those five characters. Turn it back on and equations are drawn again the next time a note is read or edited.
+Render maths is on out of the box. You only come here if you want to turn maths off altogether, in which case an equation just shows its raw text: `$x^2$` stays as those five characters. Turn it back on and equations are drawn again straight away.
 
 That single switch is all most people ever touch, and most never need to. The rest of this page covers the settings and tools that sit behind it.
 
@@ -55,7 +55,7 @@ Most people can leave it on **Auto-render**. The two fixed modes are there if yo
 
 ### How Auto-render decides
 
-In Auto-render mode DopusWorX looks at each equation on its own. If it contains a backslash command (`\frac`, `\alpha`, a multi-letter `\name`), or a braced group after a non-subscript operator (such as `x^{2}`) -- note that a braced subscript on its own like `x_{10}` is deliberately excluded and still reads as AsciiMath -- it is treated as LaTeX. Otherwise it is read as AsciiMath. This mirrors the same rule the Obsidian AsciiMath plugin uses, so notes written for that plugin behave the same way here.
+In Auto-render mode DopusWorX looks at each equation on its own. If it contains a backslash command (`\frac`, `\alpha`, a multi-letter `\name`), or a braced group that holds only letters, digits and spaces and does not follow a `_` (so `x^{2}` counts but `x^{n+1}` does not), it is treated as LaTeX. A braced subscript on its own, like `x_{10}`, is deliberately excluded and still reads as AsciiMath. Otherwise it is read as AsciiMath. This mirrors the same rule the Obsidian AsciiMath plugin uses, so notes written for that plugin behave the same way here.
 
 Two finer points:
 
@@ -105,7 +105,7 @@ Click the **&Sigma;** button on the editing toolbar, or press **Ctrl+Shift+M**, 
 
 <div align="center"><img src="images/maths-panel.png" width="640" alt="The restyled maths symbol panel: category tabs above a scrollable symbol grid, the inline and display equation buttons, a scrolling styles strip with dividers, and the live preview surface with Live and Source buttons"></div>
 
-Everything you click goes into the editor you are working in (Live or Source).
+Everything you click goes into the panel's editing area at the bottom (see [The live preview field](#the-live-preview-field)), which edits the equation your cursor is in. When that area is folded away, clicks go straight into the note at your cursor, in Live or Source.
 
 ### Browse by category
 
@@ -122,7 +122,7 @@ The panel groups symbols into tabs. The tabs sit centred across the top; when th
 
 ### It matches your style
 
-The same button knows both spellings. The **α** button types `\alpha` when your Maths syntax setting is LaTeX or Auto-render, and `alpha` when it is AsciiMath. Templates work the same way: the fraction button drops `\frac{}{}` in LaTeX and Auto-render, or `()/()` in AsciiMath, with the cursor parked in the first slot. In Auto-render the LaTeX form is inserted, which the renderer handles correctly.
+The panel opens on its **Live** editor, which always works in LaTeX: whatever you click goes in as LaTeX. With Maths syntax on LaTeX or Auto-render the equation is written back to the note as LaTeX, even one you first wrote in AsciiMath; with it on AsciiMath it is written back as AsciiMath, or as a `tex"..."` piece where there is no AsciiMath for it. When the editing area is set to **Source** or folded away, the same button knows both spellings. The **α** button types `\alpha` when your Maths syntax setting is LaTeX or Auto-render, and `alpha` when it is AsciiMath. Templates work the same way: the fraction button drops `\frac{}{}` in LaTeX and Auto-render, or `()/()` in AsciiMath, with the cursor parked in the first slot. In Auto-render the LaTeX form is inserted, which the renderer handles correctly.
 
 Where a symbol has no clean AsciiMath spelling, the panel falls back to AsciiMath's raw-LaTeX escape (`tex"\cmd"`), which still renders correctly.
 
@@ -144,6 +144,8 @@ The bottom of the panel is a preview surface with two modes, switched by the **L
 - **Live** is a WYSIWYG editor (built on MathLive, the Word-style equation editor). It shows the equation your cursor is in as it will actually look, with placeholder boxes you click to fill. Type or click symbols and the underlying note updates as you go. It edits in LaTeX under the hood, so it understands your custom macros and the built-in `\sfrac` / `\nicefrac` too.
 - **Source** shows the equation's raw text in a plain box. Edit it there and the note updates live. Click an empty `{}`, `()` or `[]` box to fill a template slot.
 
+If your cursor is not in an equation when the editing area opens, in Live or Source, it writes an empty inline equation (`${}$`) at the cursor for you to fill.
+
 A fenced `am` block is edited in **Source**: the Live editor is LaTeX-only, so for an `am` block it shows a note asking you to switch to Source, and you click **Source** to do so.
 
 The fold arrow beside the Live and Source buttons hides this surface, collapsing the panel down to just the symbol palette. The symbol and template buttons still insert straight at your cursor in the note, so you lose only the editor, not the palette. Click the arrow again to bring it back; the panel remembers whether you left it folded.
@@ -154,7 +156,7 @@ The panel keeps the same height whichever tab you are on. Drag the grip along it
 
 ### Memory and dismissing
 
-The panel remembers, per note, whether it was open and which category tab you had selected, so reopening a note picks up where you left off. Click the **×**, or click away into plain prose, to close it.
+The panel remembers, per note, whether it was open and which category tab you had selected, so reopening a note picks up where you left off. Click the **×**, press **Esc**, or click away into plain prose or a different equation, to close it. A click inside the equation the panel is editing leaves it open, and so does any click in the note while the editing area is folded away.
 
 ## Converting between styles
 
@@ -173,7 +175,7 @@ In Source view, when Render maths is on, the equation source is coloured to help
 The **Maths font** setting offers eight typefaces: Latin Modern (the classic TeX
 look), STIX Two, Libertinus, Pagella, Fira, KP, Neo Euler and Nagwa.
 
-These apply to the **Temml** engine only. KaTeX is locked to its own bundled fonts, so picking any maths font automatically switches you to Temml. Choose **default** to go back to whichever engine's own fonts.
+These apply to the **Temml** engine only. KaTeX is locked to its own bundled fonts, so picking any maths font automatically switches you to Temml. Choose **Default (engine font)** to go back to whichever engine's own fonts.
 
 Each font is a small override loaded the first time you select it, so a reader who never picks one pays nothing for them.
 
@@ -195,7 +197,7 @@ Whichever engine draws, AsciiMath is quietly converted to LaTeX first, so the tw
 If you keep reaching for the same shorthand, define it once. DopusWorX accepts LaTeX `\newcommand`, `\renewcommand`, `\providecommand` and `\def` definitions in two places:
 
 - **Custom maths macros** in Settings, on the Markdown tab under Maths: paste your definitions straight in, one per line.
-- **Macros file**: Browse to a `.tex`, `.txt` or `.sty` file and its definitions are loaded into the box above, where you can edit them. If you change the file later, Browse to it again to refresh.
+- A macros file: under the same **Custom maths macros** heading, the file path and a **Browse…** button sit in one row above the box. Browse to a `.tex`, `.txt` or `.sty` file and its definitions are loaded into the box, where you can edit them. If you change the file later, Browse to it again to refresh.
 
 For example:
 
@@ -205,7 +207,7 @@ For example:
 \def\eps{\varepsilon}
 ```
 
-Macros are a LaTeX-only feature; they have no effect on equations read as AsciiMath. A few things worth knowing:
+Macros are written in LaTeX, but they still reach an equation read as AsciiMath wherever its converted LaTeX uses a command of the same name. A few things worth knowing:
 
 - They are fed to the engine through its own macro mechanism, which means you can safely redefine even built-in commands without the engine complaining.
 - An equation that uses one of your macros is recognised as LaTeX by Auto-render, so `$\R$` reaches the engine even though it looks AsciiMath-ish.

@@ -6,9 +6,10 @@
    Directory Opus viewer pane or the pop-out viewer window. Each kind of file
    opens in a view made for it: Markdown as a rendered page, code in a
    highlighted editor, a CSV as a grid, HTML as its own page, an `.epub` as a
-   book you turn a page at a time, and a binary file in the hex inspector. PDFs
-   get a view of their own too, but the type starts off so Opus keeps its own
-   PDF preview until you turn it on in Settings, File types. See
+   book you turn a page at a time, a PDF as its pages, and a binary file in
+   the hex inspector. The pane shows PDFs in place of Opus's own PDF preview;
+   to give them back, untick **Pane** for PDF in Settings, File types and
+   press **Apply file associations**. See
    [File types and views](02-file-types.md) for the full list. The pop-out
    window has a subtle translucent button in its top-right corner that toggles
    full screen; the icon switches between expand and collapse arrows to show
@@ -43,8 +44,8 @@
    The one exception is the file-type grid: its tick boxes and custom types only
    take effect when you press **Apply file associations**, and any you have not
    applied are dropped quietly when you close. The **About** tab also has a
-   **Check for updates** button; if a newer release is found, an **Install
-   update** button appears. Click it and DopusWorX downloads, verifies, and
+   **Check for updates** button and an **Install update** button, which stays
+   greyed out until a check finds a newer release. Click it and DopusWorX downloads, verifies, and
    installs the update for you, so you do not need to download and run the installer yourself.
    DopusWorX also checks for a new release on its own shortly after it starts. When one is
    waiting it puts a small dot on the **About** tab and shows a slim notice at the top of
@@ -55,7 +56,7 @@
 
 ## Finding your way around Settings
 
-There are six tabs. **Appearance** holds the palette, the colours, the fonts and
+There are seven tabs. **Appearance** holds the palette, the colours, the fonts and
 the shape of the page. **General** holds the interface language and spell check,
 how files open and save, the Source and Binary views, and the toolbars.
 **Markdown** holds how a markdown document renders, along with its images,
@@ -63,12 +64,12 @@ diagrams, maths and table of contents. **Books** holds how e-books and PDFs look
 and read: the type, the paragraphs, the page colour, line length and margins,
 how pages turn, footnotes, your place and reading progress, and the page colour
 for PDFs, with a sample page that shows each change as you make it.
-**File types** is the grid of extensions, and **About** is the version, the
-update check and the credits.
+**File types** is the grid of extensions, **Help** lists these help pages, and
+**About** is the version, the update check and the credits.
 
-Each tab lists its sections in a ribbon down the left, every name carrying the
-section's glyph and how many settings are in it, so a tab you have not opened
-reads as a list of what is on it. Click a name and that section opens in the box
+The first four tabs list their sections in a ribbon down the left, every name
+carrying the section's glyph and how many settings are in it, so a tab you have
+not opened reads as a list of what is on it. Click a name and that section opens in the box
 beside it; a tab starts on its first section. Two buttons at the top of the
 ribbon place every section at once (**Expand**) or go back to one at a time
 (**Collapse**), and they act on every tab rather than only the one you are on.
@@ -78,6 +79,17 @@ its own in a window narrower than about 940 pixels.
 If you know the setting but not where it lives, type it into **Find a setting**
 at the top of the dialog. It searches every tab at once and leaves each result
 under its own section heading, so you can see what a setting sits next to.
+
+The **Help** tab has a card for each help page. Click one and the page opens in
+a DopusWorX window, from the copy installed with DopusWorX, so it needs no
+internet connection. It opens in Reading view and cannot be changed or saved
+over, and its links to the other help pages work there too. The globe button on
+a card opens the same page on GitHub in your browser instead. A line under the
+cards says DopusWorX does not open or unlock copy-protected books, and links
+to the E-books page, which says why. On every other
+tab but About, the foot of the window, between **Reset all fields** and
+**Close**, has a small **Help** group naming the pages that cover that tab;
+in a narrow window it folds to a single **Help** link, then goes.
 
 A setting that was not in your last version is marked. The row carries a small
 **NEW** stamp, and the same thing shows as a dot on its section in the ribbon
@@ -124,4 +136,4 @@ it in DopusWorX either; see [Opening links](03-editing.md#opening-links).
 - [Palettes](07-palettes.md): the built-in palettes, the Directory Opus palette and the Appearance settings.
 - [Binary inspector](09-binary-inspector.md): the hex view, the data inspector and the opt-in byte editor.
 - [E-books](10-ebooks.md): the EPUB book view, title page, contents and chapter pill.
-- [PDFs](11-pdf.md): turning the PDF view on, the page pill, find, links, page colour and printing.
+- [PDFs](11-pdf.md): where PDFs open, the page pill, zoom and fit, find, links, page colour and printing.

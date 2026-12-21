@@ -14,7 +14,7 @@ Settings &middot; Markdown &middot; Diagrams &middot; **Render Mermaid diagrams*
 
 Turned off, a `mermaid` block shows as an ordinary code block, so you can see and copy the source. Turn it back on and any mermaid blocks on screen are redrawn straight away, in whichever mode you are in.
 
-The engine is about 3 MB. It downloads the first time you open a note that contains a diagram and then stays cached, so diagram-free notes pay nothing for it.
+The engine is about 3 MB and ships with DopusWorX, so nothing is downloaded and no network is needed. It loads from the plugin's own folder the first time a note has a diagram, so diagram-free notes pay nothing for it.
 
 ## Writing a diagram
 
@@ -171,7 +171,7 @@ All eight sit under Settings &middot; Markdown &middot; Diagrams, next to the on
 
 | Setting | What it does |
 |---|---|
-| **Diagram theme** | Colours for diagrams, drawn from the same palettes as the page. **Match page** (the default) takes its colours from your active palette: node fills, text, the accent on borders, and the connector lines, so a diagram looks like part of the document and stays readable on any palette, light or dark. Or pick any built-in palette by name (Dracula, Nord, Catppuccin, GitHub Light…) to colour diagrams with it regardless of the page. Every option keeps connectors in a soft ink so lines never wash out, unlike Mermaid's own themes. Pie slices, gantt sections and other multi-part diagrams get a spread of distinguishable colours from the same palette, so segments are easy to tell apart. |
+| **Diagram theme** | Colours for diagrams, drawn from the same palettes as the page. **Match page** (the default) takes its colours from your active palette: node fills, text, the accent on borders, and the connector lines, so a diagram looks like part of the document and stays readable on any palette, light or dark. Or pick any built-in palette by name (Dracula, Nord, Catppuccin, GitHub Light…) to colour diagrams with it regardless of the page. Every palette option keeps connectors in a soft ink so lines never wash out. Mermaid's own four themes come last in the list (**Mermaid default**, **Mermaid dark**, **Mermaid forest** and **Mermaid neutral**); they keep their own colours, and their lines can wash out on a page they were not made for. Pie slices, gantt sections and other multi-part diagrams get a spread of distinguishable colours from the same palette, so segments are easy to tell apart. |
 | **Diagram style** | **Classic** is the clean default. **Hand-drawn** gives a sketched look. The effect is subtle: it roughens the node outlines and adds a faint hatch to their fill, rather than redrawing the whole diagram. |
 | **Flowchart edges** | How flowchart connector lines are drawn: Curved (default), Straight, Stepped, Natural or Cardinal. Only flowcharts use this; other diagram types ignore it. |
 | **Diagram font** | The font for text inside diagrams. Leave it **empty** to follow the Body font, so diagrams match your prose. Set it to give diagrams their own font without touching the document font. |
@@ -196,9 +196,9 @@ The settings used here behave like every other DopusWorX setting:
 
 DopusWorX aims to give you a visible reason when a diagram does not show up, but there is one silent exception.
 
-- **It still looks like a code block.** Diagrams have been turned off, or the fence label is not exactly `mermaid`.
+- **It still looks like a code block.** Diagrams have been turned off, or the fence label is not `mermaid` (capitals do not matter).
 - **A brief flash of source is normal.** The first diagram in a note shows its text for an instant while the engine wakes up, then becomes the diagram. That is not a fault.
-- **A red ⚠ box with your text in it.** The description could not be parsed. A short reason is printed beneath it -- for a syntax error, the line number and offending token; for other failures, a brief summary. Hover the box for Mermaid's full message. The source stays visible, so nothing is lost. A broken diagram never takes the rest of the note down with it:
+- **A red ⚠ box with your text in it.** The description could not be parsed. A short reason is printed beneath it: for a syntax error, the line number and offending token; for other failures, a brief summary. Hover the box for Mermaid's full message. The source stays visible, so nothing is lost. A broken diagram never takes the rest of the note down with it:
 
 ```mermaid
 flowchart TD
@@ -209,7 +209,7 @@ flowchart TD
 
 <div align="center"><img src="images/mermaid-error.png" width="540" alt="A broken diagram: the source shown in red with a Mermaid parse-error note beneath it, the rest of the note untouched"></div>
 
-- **It still looks like a code block, and you expected a diagram.** The diagram engine could not be downloaded -- usually because there was no network connection when the page first loaded. Reload the file once connectivity is restored.
+- **It still looks like a code block, and you expected a diagram.** The diagram engine could not be loaded. Reload the file.
 
 
 ## A little about what happens behind the scenes

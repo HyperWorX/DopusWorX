@@ -9,8 +9,8 @@ The image strip above is a frontmatter banner (`banner: banner.png` at the top
 of this file). Two things to check, in both Reading and Live:
 
 - It sits flush against the very top of the page card, with no gap above it.
-- Its left and right edges fade out softly (an opacity fade) so it melts into
-  the card instead of ending on a hard vertical line.
+- It runs the full width of the card, edge to edge, with the card's rounded
+  corners at the top.
 
 ## Body
 

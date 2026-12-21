@@ -176,8 +176,8 @@ What it takes from Opus:
   selected folder tab, folder names, group headers, favourites, the path in the
   folder tree and system files. Greys are left out, two colours too close to tell
   apart count as one, and the selected tab's colour leads. A scheme with fewer
-  than four colours to give is topped up with neutral ones, so each role still
-  gets its own.
+  than four colours to give is topped up from a fixed spread of hues (red,
+  amber, green, blue and purple), so each role still gets its own.
 - **Highlight and code blocks.** Highlighted text takes the file display's
   selection colour when it stands out from the page, and the accent otherwise.
   A code block takes the text viewer's background when that is a near shade of
@@ -216,11 +216,13 @@ your Opus colours make a readable palette. For finer control, the rest of
 the Appearance tab overrides individual colours, fonts, headings, list spacing, rules
 and page layout on top of the active palette; an empty field falls back to the palette
 default. GloWorX is the exception: its neon look is pinned in the stylesheet, so its
-colour fields appear greyed out when it is the active palette.
+glow colours (headings, links, bold, italic, inline code and the rule) appear
+greyed out when it is the active palette. Its other colours stay editable.
 
 <div align="center"><img src="images/settings-appearance.png" width="560" alt="The Appearance tab: the Global palette dropdown open with Default Auto and the grouped dark palettes, above the Code block palette picker"></div>
 
-Every colour field carries an alpha slider between the text input and the reset link.
+Every colour field carries an alpha slider between the text input and the reset link,
+except **Highlight background**, which has its own opacity slider in that place.
 Drag it to set transparency on any colour: it reads the alpha from whatever notation
 is already in the field (hex, rgba(), hsla(), or eight-digit #RRGGBBAA) and writes
 it back in the same notation, so a live-preview fires on every drag exactly as if you
@@ -256,6 +258,12 @@ A few related controls sit alongside the palette picker:
   to match your Opus pane automatically (identical in the pane and the standalone
   window). It travels with your custom palettes and themes and is left alone by
   the built-in presets.
+- **Selection highlight colour**, under **Selection** in the Inline text
+  section, is the colour behind text you select. Empty, the default, is a wash
+  of the text colour worked out for each page so it always shows. A colour you
+  choose is used in notes, code, tables, books and PDFs, and is saved with a
+  custom palette. On a page it is too close to it is made stronger there, and
+  only if it still cannot be seen does that page use the automatic highlight.
 - **Page width**, in the Page layout section, controls how the page card fills
   the viewer: **Fixed width** keeps a centred column (Page max width applies),
   **Flexible** fills the viewer width and puts a drag grip on each page edge so

@@ -8,7 +8,7 @@ On the inspector, and on the notice that a file contains null bytes, **View as t
 
 ## Limits
 
-The inspector fetches the file's raw bytes in a single request before rendering begins. The hex view's scrolling is virtualised -- only visible rows are rendered -- but the full file must be read up front. Files larger than 100 MiB cannot be loaded; the inspector shows 'Could not read this file as bytes.' instead of the hex view.
+The inspector fetches the file's raw bytes in a single request before rendering begins. The hex view's scrolling is virtualised, so only visible rows are rendered, but the full file must be read up front. Files larger than 100 MiB cannot be loaded; the inspector shows 'Could not read this file as bytes.' instead of the hex view.
 
 <div align="center"><img src="images/binary-inspector.png" width="720" alt="The binary inspector showing a data inspector panel on the left with type readings and a text preview, and the hex dump with byte offsets and ASCII column on the right"></div>
 
@@ -53,7 +53,7 @@ Text search is case-insensitive by default; press the case toggle in the find ba
 
 ## Copying
 
-Right-click to open the copy options. Two items are always present: **Copy as hex** copies the whole file as space-separated hex bytes, and **Copy text** copies it as a Latin-1 string (each byte becomes the character at that code point). When you have a range selected, two additional items appear above those: **Copy selection as hex (N bytes)** and **Copy selection text**, which copy only the selected bytes in the same formats. There is no separate Copy submenu -- all items sit at the top level of the right-click menu.
+Right-click to open the copy options. Two items are always present: **Copy as hex** copies the whole file as space-separated hex bytes, and **Copy text** copies it as a Latin-1 string (each byte becomes the character at that code point). When you have a range selected, two additional items appear above those: **Copy selection as hex (N bytes)** and **Copy selection text**, which copy only the selected bytes in the same formats. There is no separate Copy submenu: all items sit at the top level of the right-click menu.
 
 ## View as hex, view as text
 
@@ -78,7 +78,7 @@ The inspector is read-only out of the box. Turn on **Allow binary editing** in S
 - Bytes you have changed are highlighted until you save.
 - Undo and redo work as everywhere else.
 - **Ctrl+S** writes the changes back to the file, through the same safe-save path as every other format.
-- The right-click menu gains **Edit bytes** (to enter or leave editing), **Delete byte** or **Delete selection** while editing, and **Save** once there are unsaved changes.
+- The right-click menu gains **Edit bytes** to enter editing, which reads **Stop editing** while you are editing, **Delete byte** or **Delete selection** while editing, and **Save** once there are unsaved changes.
 
 <div align="center"><img src="images/binary-editing.png" width="640" alt="The inspector in editing mode: the Edit toggle lit, the OVR chip showing overwrite mode, and already-changed bytes highlighted in the hex pane"></div>
 

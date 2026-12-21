@@ -9,10 +9,14 @@ reads, and zoom works on top as it does for any file.
 The book view is read-only, so the mode tabs along the top are not shown. EPUB
 2 and EPUB 3 both work.
 
-The toolbar has a zoom of its own for a book: minus and plus, and between them
-the zoom figure, which opens a list of sizes, the one in use ticked, and
-**Reset zoom**. Ctrl+plus, Ctrl+minus and Ctrl+0 zoom as well. The
-half-filled circle beside it opens a panel in the toolbar's own colours:
+Zoom for a book is on the zoom pill at the bottom right of the pane: minus,
+the zoom level and plus. A click on the level opens a list of sizes, the one
+in use ticked, and **Reset zoom**. The pill is in view while the book is
+zoomed, on any change of zoom and when the pointer comes near that corner; at
+100% it stays out of sight until then. Ctrl+plus, Ctrl+minus and Ctrl+0 zoom
+as well. While the book is not at 100% the toolbar has a **Reset zoom**
+button, which takes it back, as Ctrl+0 does. The half-filled circle on the
+toolbar opens a panel in the toolbar's own colours:
 **Page colour**, the same six as the setting below as round swatches showing
 each page with **Aa** in its ink (**Palette** is the colours of the rest of
 the app), and **Theme**, a switch of three: **Auto**, which follows Opus,
@@ -22,9 +26,9 @@ opens the Books tab. The toolbar's **Recent files** button puts recent books
 and PDFs first, with their titles and how far you read; see
 [06-context-menus.md](06-context-menus.md).
 
-In a narrow pane the toolbar gives up room in three steps. Under about 520
-pixels minus and plus go; under 400 the zoom figure goes too, so Print and
-Settings stay on the bar; under 340 the whole zoom and page colour group goes.
+In a narrow pane the toolbar gives up room in two steps. At 400 pixels or
+less **Reset zoom** goes, so Print and Settings stay on the bar, and the
+pill's list still has it; at 340 or less the page colour button goes too.
 The right-click menu keeps all of them at any width.
 
 ## Opening a book
@@ -69,15 +73,26 @@ With indented paragraphs, the paragraph a chapter opens with, after its
 heading, starts at the left edge, the way printed books open a chapter.
 **Flush chapter opening** in Settings turns that off.
 
-Right-click the book for its reading menu: **Find...**, **Contents**, **Go
-to chapter** (the chapter you are in ticked), **Pages**, **Page colour**,
-**Theme**, **Zoom to**, **Open in new window** (in the pane), **Open with its
-program**, **Show in Opus**, **Recent books and PDFs**, **Print**, **View as
-hex** and **Select all**; the whole menu is in
+Right-click the book for its reading menu: **Copy**, **Find...**,
+**Contents**, **Go to chapter** (the chapter you are in ticked), **Pages**,
+**Page colour**, **Theme**, **Zoom to**, **Open in new window** (in the pane),
+**Open with its program**, **Show in Opus**, **Recent books and PDFs**,
+**Print**, **View as hex**, **Select all**, **More settings...** and
+**Keyboard shortcuts...**; the whole menu is in
 [06-context-menus.md](06-context-menus.md#books-and-pdfs). **Pages** offers
 **Two pages**, **One page** and **One long page**. It is the same choice as
 **Pages** in Settings, so the dialog follows it and the next book opens the
 same way.
+
+Text in a book can be selected: drag across it, double-click a word,
+triple-click a paragraph, or click and Shift+click. Ctrl+A and **Select all**
+take the book's text only, not the toolbar or the pills. The highlight is
+worked out from the book's own page colour, so it shows on every one. A click
+on **Copy** copies the selection, or the text on the page when nothing is
+selected. Hover it for more: with text selected, **Selection** and
+**Selection with its source**, which puts the book's title, author and
+chapter under the quote; with nothing selected, **Text on this page** and
+**Title and author**.
 
 Pictures inside the book are shown in place. A book cannot load anything from
 the internet and cannot run scripts, so what reaches the page is what is
@@ -207,6 +222,13 @@ be looked at first.
 DopusWorX does not remove or get round copy protection. What it can show
 depends on which files inside the book are encrypted.
 
+Leaving copy protection alone is deliberate. DopusWorX runs inside Directory
+Opus, and staying out of it keeps both of them on the right side of
+publishers and the law. A protected book can still be read in the app it was
+bought for, and **Open with its program** on the notice below hands it to
+the program Windows has for EPUB files. Other software exists for protected
+files; HyperWorX does not provide, recommend, endorse or support any of it.
+
 - **Only pictures, sound, video, fonts or stylesheets encrypted.** The book
   opens and reads as normal. Each encrypted picture is left out, the same as
   a missing one, with no broken image in its place. If the cover is
@@ -258,7 +280,7 @@ Nothing is saved until **Apply**.
 | **Hyphenate long words** | On by default. Long words break at line ends, in the book's own language, justified or not. |
 | **Flush chapter opening** | On by default. With indented paragraphs, the paragraph a chapter opens with starts at the left edge. Off, it is indented like the rest. With a gap between paragraphs nothing is indented, so it makes no difference. |
 | **The book's own styling** | **Keep its italics, bold and alignment** (the default) keeps the words the book sets in italics or bold and the lines it centres or sets to the right. **Ignore it** sets every word in your type and every line to the left. Colours, sizes, fonts and the book's stylesheets are never taken either way. |
-| **Page colour** | **Palette** uses the colours of the rest of the app. **Paper** (the default), **Sepia**, **Grey**, **Night** and **Black** each bring a page and an ink chosen together, at least 7:1, and all the text in a chapter takes that ink, tables, quotes, code, list numbers, bold type and note marks included, and so do the title page and the contents. The card round the book takes the page colour too, in every layout. The arrow keys move between the colours. |
+| **Page colour** | **Palette** uses the colours of the rest of the app. **Paper** (the default), **Sepia**, **Grey**, **Night** and **Black** each bring a page and an ink chosen together, at least 7:1, and all the text in a chapter takes that ink, tables, quotes, code, list numbers, bold type and note marks included, and so do the title page and the contents. The card round the book takes the page colour too, in every layout. The arrow keys move between the colours. Selected text is highlighted in a colour worked out for each page; **Selection highlight colour** on the Appearance tab sets one of your own. |
 | **Line length** | Characters to a line of ordinary text in the chosen face and size: **Short** about 55, **Medium** about 66 (the default), **Long** about 80. **Follow the page width** lets the line run to the Page width setting. A line in Chinese holds about half as many characters. On **One long page** a line longer than the Page width makes the page wider to hold it. Where the pane is too narrow the line is as long as it allows, and **Two pages** needs room for two lines side by side. |
 | **Margins** | Room either side of the text inside the page: **Narrow**, **Normal** (the default) or **Wide**. The binding between two pages is separate. |
 
@@ -280,7 +302,7 @@ one: **As printed** (a printer on the tile), **Palette** (the default),
 **Text and page** card, and the book colours **Paper**, **Sepia**, **Grey**,
 **Night** and **Black**. Pictures in a PDF keep their own colours, and a PDF
 prints as printed unless another colour is chosen when it is printed.
-Turning PDFs on is on the **File types** tab, not here; see
+Whether the pane shows PDFs is set on the **File types** tab, not here; see
 [11-pdf.md](11-pdf.md).
 
 ## File types setting
@@ -303,8 +325,9 @@ row arrives unticked, and the type takes effect only once you tick **Pane**
 and press **Apply file associations**. To have a double-click inside
 Directory Opus or in Windows Explorer open the book in DopusWorX, tick
 **DOpus** or **Explorer** on the row and press **Apply file associations**
-as well; that button asks for administrator rights and restarts Directory
-Opus itself, so finish any other changes in the dialog first.
+as well; that button restarts Directory Opus itself, and asks for
+administrator rights when an **Explorer** box is ticked or has just been
+unticked, so finish any other changes in the dialog first.
 
 ## Limits
 

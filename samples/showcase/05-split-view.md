@@ -1,7 +1,7 @@
 # Split view showcase
 
-Open this file, click **Source**, then click **Source again** — the raw markdown sits on the
-left while this rendered page tracks it on the right. Drag the divider to resize; the link
+Open this file, click **Source**, then click **Source again**, and the raw markdown sits on
+the left while this rendered page tracks it on the right. Drag the divider to resize; the link
 button on the divider toggles linked scrolling. This document is deliberately dense with
 formatting so the two panes look properly different.
 
@@ -21,7 +21,7 @@ The table below reads as pipes and dashes on the left, and as this on the right:
 
 ```python
 def fibonacci(n: int) -> int:
-    """The classic — watch the syntax colours appear only on the right."""
+    """The classic. Watch the syntax colours appear only on the right."""
     a, b = 0, 1
     for _ in range(n):
         a, b = b, a + b

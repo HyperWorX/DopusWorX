@@ -26,7 +26,7 @@
 
 ## New in 1.8
 - **E-books.** `.epub` files open as a book: a title page, contents, and a page at a time.
-- **PDFs.** Its own toolbar, contents, find, zoom and print. Turn it on in Settings, File types.
+- **PDFs.** Its own toolbar, contents, find, zoom and print. On in the pane from the start; untick it in Settings, File types.
 - **Links.** Links to files and notes open where they should, and right-click offers every way to open them.
 
 ## At a glance
@@ -111,7 +111,7 @@ Unsaved byte edits come back after a file switch or a restart. Any file opens th
 
 ## Books and PDFs
 - An `.epub` opens on its title page, then a page at a time, two side by side on a wide pane.
-- A PDF opens with the app's own toolbar, contents, find, zoom and print. Turn it on in Settings, File types.
+- A PDF opens with the app's own toolbar, contents, find, zoom and print. On in the pane from the start; untick it in Settings, File types.
 <table><tr><td width="50%"><img src="img/book-title.png" alt="A book's title page with its cover and contents"></td> <td width="50%"><img src="img/book-chapter.png" alt="The first page of a chapter, with the chapter pill"></td></tr></table>
 
 <details><summary>More on books</summary>
@@ -139,18 +139,18 @@ By default the palette follows the Opus pane background; you can pin one instead
 </details>
 
 ## Settings
-- Six tabs with a plain note on every option, and **Find a setting** to search them all at once.
+- Seven tabs with a plain note on every option, and **Find a setting** to search them all at once.
 - English or 简体中文 throughout, chosen in General, Language, or with the flags in the header.
 <details><summary>More on settings</summary>
 
-- The tabs are Appearance, General, Markdown, Books, File types and About, each with a ribbon of its sections. **Toolbars** can slide away until you reach for them, and the formatting buttons can be reordered or hidden.
-- **File types** decides which extensions DopusWorX handles: preview in the pane, open on double-click inside Opus, or the Windows association. See [File types](docs/02-file-types.md). **Zoom** from 50% to 300% with Ctrl and the wheel, a trackpad pinch, or **Zoom to** on the right-click menu. Reading and Live share one level, Source keeps its own, a CSV keeps its zoom per file, and opening another file goes back to 100%.
+- The tabs are Appearance, General, Markdown, Books, File types, Help and About, the first four each with a ribbon of its sections. **Toolbars** can slide away until you reach for them, and the formatting buttons can be reordered or hidden.
+- **File types** decides which extensions DopusWorX handles: preview in the pane, open on double-click inside Opus, or the Windows association. See [File types](docs/02-file-types.md). **Zoom** from 50% to 300% with Ctrl and the wheel, a trackpad pinch, or **Zoom to** on the right-click menu. Reading and Live share one level, Source keeps its own, a CSV keeps its zoom per file, a PDF opens fitted to the width or at the zoom you left it at, and opening another file goes back to 100%.
 - Also there: maths macros and fonts, encoding, picture search folders, auto-save, page padding and margins, gutters and formatting marks.
 </details>
 
 ## Careful with your files
 - **Safe saves.** Each save writes a temporary file and swaps it in, so no file is left half-written.
-- **Saved versions.** The last five versions of each file (up to twenty) come back from the right-click menu.
+- **Saved versions.** The last five versions of each file (up to twenty) come back from the right-click menu in Live or Source.
 - **No silent overwrites.** A change on disk is checked by content, and you choose: keep, save a copy or reload.
 <details><summary>More on safety</summary>
 

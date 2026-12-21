@@ -67,11 +67,11 @@ You can rearrange the toolbar to suit you: **Edit toolbar layout** in Settings, 
 | **Strikethrough** | `~~text~~` | |
 | **Highlight** | `==text==` | |
 | **Inline code** | `` `text` `` | |
-| **Link** | `[text](url)` | Asks for the URL. If your selection already looks like a link it is used as the label; otherwise `link text` is dropped in and selected for you. |
+| **Link** | `[text](url)` | Asks for the URL. Any selected text becomes the label, and a selection that starts with `http` also fills in the address box; with nothing selected, `link text` is dropped in and selected for you. |
 | **Footnote** | `[^N]` at the cursor, plus a matching `[^N]: ` definition at the end of the document | `N` is the lowest free number, so deleting a footnote frees its number for reuse. The cursor lands in the new definition so you can type the note straight in. See [Footnotes](#footnotes) below for editing them. |
 | **Clear formatting** | strips everything back to plain text | Works on the selection, or the current line if nothing is selected. It removes line prefixes (heading `#`, blockquote `>`, list and task markers, indentation, stacked or nested), inline markers (`**`, `*`, `~~`, `==`, `` ` ``), link and image syntax (keeping the visible text), and any stray inline HTML pasted from another app. Single underscores are left alone so `snake_case` survives. One undo reverses it. |
 
-The common inline wraps also have keyboard shortcuts in markdown Live and Source: **Ctrl+B** bold, **Ctrl+I** italic, **Ctrl+Shift+C** inline code and **Ctrl+Shift+X** strikethrough. They do exactly what the matching buttons do.
+The common inline wraps also have keyboard shortcuts in markdown Live and Source: **Ctrl+B** bold, **Ctrl+I** italic, **Ctrl+Shift+C** inline code, **Ctrl+Shift+X** strikethrough and **Ctrl+Shift+H** highlight. They do exactly what the matching buttons do.
 
 ### Headings and maths
 
@@ -106,7 +106,7 @@ the indent and the number. Press it again on the empty item and the marker goes,
 leaving a plain line, the way a word processor ends a list. On a nested item the
 first press steps back out to the outer list.
 
-**Tab** indents the current line and **Shift+Tab** outdents it, two spaces at a time. This works on any line in the editor, not just list lines, the same two-space step as the indent buttons below.
+**Tab** indents the current line and **Shift+Tab** outdents it, two spaces at a time in Markdown; in a code file they follow the file's own indent step. This works on any line in the editor, not just list lines, the same two-space step as the indent buttons below.
 
 The vertical gap between list items is adjustable: **List item spacing** in
 Settings, under Body text, one value that Reading and Live follow identically.
@@ -117,7 +117,7 @@ Settings, under Body text, one value that Reading and Live follow identically.
 |---|---|
 | **Increase indent** | adds two spaces to the front of each selected line |
 | **Decrease indent (outdent)** | removes up to two leading spaces from each selected line |
-| **Align** | centres the current block. Clicking again on something already centred takes the centring off, so the one button both applies and removes it. Hold it for Left, Centre, Right and Justify. It writes the same `<div align="...">` wrapper the right-click Align menu writes, and Reading and Live both honour it. |
+| **Align** | centres the current block. Clicking again on something already centred takes the centring off, so the one button both applies and removes it. Hold it for Left, Centre, Right and Justify. It writes the same `<div align="...">` wrapper the right-click **Alignment** menu writes, and Reading and Live both honour it. |
 
 ### Blocks
 
@@ -125,6 +125,8 @@ Settings, under Body text, one value that Reading and Live follow identically.
 |---|---|
 | **Blockquote** | `> ` on each selected line (click again to remove) |
 | **Fenced code block** | a ```` ``` ```` fence around the selection, or an empty fence with the cursor on the body line. The fence always starts and ends on its own line so it parses cleanly. |
+| **Insert image** | opens the image popup (below) |
+| **Insert table** | opens the table size grid (below) |
 
 Everything the toolbar writes works inside a quote box and stays inside it. A
 quote continues only while every line carries its `> `, so anything written
@@ -138,8 +140,6 @@ cursor was in.
 An alignment wrapper works around a quote too. `<center>` or
 `<div align="center">` around a quote box centres the box in Reading and in
 Live alike, so a centred call-out looks the same whichever mode you are in.
-| **Insert image** | opens the image popup (below) |
-| **Insert table** | opens the table size grid (below) |
 
 A `---` on its own line renders as a horizontal rule divider. Its appearance (solid, gradient fade, centre fade, dotted, dashed, double line, or three centred diamonds) is controlled by the **Horizontal rule style** setting in Settings > Appearance > Lines, along with separate colour and thickness controls. See [07-palettes.md](07-palettes.md) for the full Appearance tab.
 
@@ -152,10 +152,11 @@ When you open a code or text file in Source mode, the formatting toolbar is repl
 | Button | What it does |
 |---|---|
 | **Toggle comment (`//`)** | comments or uncomments the current line or selection, using the comment syntax of the file's language. A no-op on languages with no comment token. |
+| **Change case (`Aa`)** | changes the case of the selected words. Clicking cycles UPPERCASE, lowercase, Sentence case, hyphenated-words and camelCaseWords; hold it to open the list and pick one outright |
 | **Outdent** / **Indent** | decrease or increase the indent of the selected lines |
 | **Duplicate line** | copies the current line below itself |
 | **Move line up** / **Move line down** | shifts the current line past its neighbour |
-| **Find** | opens the editor's search panel |
+| **Find** | opens the same find and replace panel as the top toolbar |
 
 After a separator sit two view toggles. They change how the source is displayed rather than editing it, and each one remembers your choice.
 
@@ -186,7 +187,7 @@ The image button (in the formatting toolbar) opens a small popup so you can plac
 - **Source** can be a local file path or an `http(s)` URL. Type or paste it, or click **Browse** to pick a file from disk.
 - **Alt text** is the description used by screen readers. Optional.
 - **Width** and **Height** are optional pixel values. Leave either blank for automatic sizing; you can set just one.
-- **Alignment** is None, Left, Center or Right. None inserts plain markdown with no wrapper.
+- **Alignment** is None, Left, Centre or Right. None inserts plain markdown with no wrapper.
 - **Storage** is the choice that decides whether the image travels with your document. It has two options, and a line under it explains what the current choice will do:
   - **Embed a copy** (the default) brings the image in beside the document and links it by a relative path, so it stays self-contained. For a local file this copies it; for a URL it downloads it. This is the safe choice: a copied-in image always shows, including after you close and reopen the file.
   - **Link in place** points the document at the file where it already sits, without copying. This is an external reference, the same kind of thing as a web URL or a hand-written `<img>` tag: it does not travel with the document, and it only resolves while the original file stays put. Use it when you would rather not duplicate a shared image library.
@@ -323,7 +324,7 @@ A markdown file can open with a YAML frontmatter block: a `---` fence, some `key
 
 One key is special: **`banner:`** takes an image path or URL and renders that image as a banner strip across the top of the document, above the first heading, in Reading and Live. It resolves local paths the same way inline images do (see [How local images are found](#how-local-images-are-found)).
 
-The banner shows in Live from the moment the file opens; it stays up until you click it, when the raw frontmatter comes back so you can edit the `banner:` line. Move the cursor out of the frontmatter and the banner renders again. Its left and right edges fade evenly into the page so it melts into the document.
+The banner shows in Live from the moment the file opens; it stays up until you click it, when the raw frontmatter comes back so you can edit the `banner:` line. Move the cursor out of the frontmatter and the banner renders again. It runs the full width of the page card and sits flush with its top.
 
 Set its height with **Banner height** in Settings, on the Markdown tab under Images. Leave it empty for the default, which scales with the pane width. Two further keys control geometry per file: `banner_y: N` (an integer from 0 to 100, where 0 anchors the crop to the top of the image and 100 to the bottom; bare integers and the `%` suffix both work) and `banner_height: Npx` (a pixel value from 24 to 2000 that overrides the global Settings height for this document only). Omit either key to get the defaults.
 
@@ -333,7 +334,7 @@ You do not have to find a picture by hand. Right-click a markdown document and c
 
 <div align="center"><img src="images/banner-picker.png" width="460" alt="The banner image picker showing a search result selected and the position preview strip, with the drag-to-reposition hint and per-file height field below it"></div>
 
-By default it searches [Wikimedia Commons](https://commons.wikimedia.org), the largest free image library, so it works with no setup. If Commons is unreachable it falls back to [Openverse](https://openverse.org) automatically. [Openverse](https://openverse.org) is always available on its own tab and needs no key; a free Openverse API key in Settings only lifts its anonymous rate limit. To add Unsplash as well, paste your own free Unsplash Access Key into **Unsplash access key** in Settings, on the Markdown tab under Images (register a free application at unsplash.com/developers).
+By default it searches [Wikimedia Commons](https://commons.wikimedia.org), the largest free image library, so it works with no setup. Each tab searches only its own source, so if Commons is unreachable the search fails with a note to check your connection; switch to the Openverse tab and search there instead. [Openverse](https://openverse.org) is always available on its own tab and needs no key; a free Openverse API key in Settings only lifts its anonymous rate limit. To add Unsplash as well, paste your own free Unsplash Access Key into **Unsplash access key** in Settings, on the Markdown tab under Images (register a free application at unsplash.com/developers).
 
 The picker shows a row of tabs above the results: Commons and Openverse always, plus Unsplash when its key is set. Click a tab to search that source; the search box keeps its text so you can compare the same word across sources. It opens on Unsplash when you have an Unsplash key, otherwise Commons. Repeated searches are remembered, so trying the same word again, or switching back to a source you already searched, is instant and does not count against any limit.
 
@@ -372,7 +373,7 @@ In Source mode you write footnotes by hand as plain markdown: a `[^id]` marker i
 
 ## Find and replace
 
-The magnifier button on the top toolbar, or **Ctrl+F**, opens the find and replace panel. Find works in every mode: in Live and Source it searches the editor, and in Reading it searches the rendered page, with the count showing your position ("2 / 5"). Replace needs an editor, so the Replace row is available in Live and Source only. (In code Source mode, the code toolbar's Find button opens the editor's own search instead.)
+The magnifier button on the top toolbar, or **Ctrl+F**, opens the find and replace panel. Find works in every mode: in Live and Source it searches the editor, and in Reading it searches the rendered page, with the count showing your position ("2 / 5"). Replace needs an editor, so the Replace row is available in Live and Source only. (In code Source mode, the code toolbar's Find button opens this same panel.)
 
 <div align="center"><img src="images/find-replace-panel.png" width="478" alt="The find and replace panel: Find and Replace fields, a live match count, the case, whole-word and regex toggles, and the previous/next arrows"></div>
 
@@ -487,7 +488,7 @@ Ctrl+R or F5 reloads the file from disk, in any mode, not just Reading. If you h
 
 ### If the file changes underneath you
 
-<div align="center"><img src="images/conflict-banner.png" width="640" alt="The frosted conflict banner overlaying the document, showing the 'Edits here and a change outside' message with Keep my edits, Save a copy & reload and Discard my edits and load it buttons"></div>
+<div align="center"><img src="images/conflict-banner.png" width="640" alt="The frosted conflict banner over the document, saying 'Something else changed this file while you had unsaved edits. Only one version can be kept.' with Keep my edits, Save a copy & reload and Discard my edits and load it buttons"></div>
 
 Your unsaved work is never silently dropped.
 
@@ -495,7 +496,7 @@ Switch away from a file you were editing and back again and the edits are simply
 
 The banner is for when two versions really are in play. It appears and stays until you choose. The message and buttons fit the case:
 
-- **Unsaved edits in another window.** If another DopusWorX window holds unsaved edits for the same file, the banner says so and offers **Use those edits here** (adopt them and carry on), **Save a copy & reload** (writes your edits to a timestamped copy beside the file, then loads the disk version) or **View disk version**. Viewing the disk version never touches the other window's edits; they stay safe in that window.
+- **Unsaved edits in another window.** If another DopusWorX window holds unsaved edits for the same file, the banner says so and offers **Use those edits here** (adopt them and carry on), **Save a copy & reload** (writes your edits to a timestamped copy beside the file, then loads the disk version) or **Show the saved version**. Showing the saved version never touches the other window's edits; they stay safe in that window.
 - **Edits here and a change outside.** If you have unsaved edits and the file also changed on disk or in another window, **Keep my edits** keeps your version and makes your next save win; **Save a copy & reload** writes your edits to a timestamped copy beside the file and then loads the disk version; **Discard my edits and load it** takes the disk version.
 - **A save lost the race.** If a save finds the disk copy changed first, **Keep my edits** saves your version over it; **Save a copy & reload** keeps both, as a timestamped copy beside the file; **Discard my edits and load it** takes the disk version.
 - **No local edits, new content elsewhere.** If your copy is clean and the file changed on disk or was saved by another window, the banner asks whether to **Load the new version**, **Keep this version**, or **Save a copy & load new**, which banks the version on screen as a timestamped copy beside the file before the new one loads; once the new version loads, the old one exists nowhere else.
@@ -508,7 +509,7 @@ If you would rather not have unsaved edits come back at all, turn on **Reload ex
 
 ### Saved versions
 
-Every save banks the version it is about to overwrite, so the last few saved states of each file stay recoverable. Right-click the document and choose **Saved versions** to see them, newest first, each with its age and size. The same list sits under the in-session history: hold the undo button down once you have edited.
+Every save banks the version it is about to overwrite, so the last few saved states of each file stay recoverable. Right-click the document in Live or Source and choose **Saved versions** to see them, newest first, each with its age and size. The same list sits under the in-session history: hold the undo button down once you have edited.
 
 - **Click a version** and it comes back into the document as an ordinary unsaved edit: the title shows the bullet, Ctrl+Z steps straight back out, and nothing touches the file until you save. Restoring is a way of looking as much as a way of going back.
 - The ⧉ button beside each version opens it in its own window instead, for reading two versions side by side before deciding.
@@ -545,7 +546,7 @@ Under the **Toolbar colours** sub-heading at the foot of the Toolbars section si
 
 Hold **Ctrl+mouse wheel** to zoom the document in or out, from 50% to 300%, or press **Ctrl+plus** and **Ctrl+minus** (on the number pad too) to step along the same stops as the corner control, and **Ctrl+0** to go back to 100%. A small pill shows the level as you go. Reading and Live share one level, so switching between them keeps the size you set. Source keeps its own, since code rarely wants the size prose does. Opening a different file resets to 100%. A trackpad pinch zooms too, with the toolbars staying pinned at their normal size while the document scales behind them.
 
-Once the level is off 100%, a small `-` percent `+` control appears in the bottom-right corner of the pane: click `-` or `+` to step along a ladder of round stops (50, 67, 75, 80, 90, 100, 110, 125, 150, 175, 200, 250, 300), and the percent to reset to 100%. The control dims after a couple of seconds with no pointer over it and comes back to full on hover. It does not drive the HTML View, which zooms itself inside its own frame, and does not print. The right-click menu does not repeat the `-` and `+`. Its Zoom to submenu jumps straight to 50, 75, 90, 100, 125, 150, 175 or 200 percent, with Reset zoom under them.
+The zoom pill in the bottom-right corner of the pane holds minus, the level and plus: click minus or plus to step along a ladder of round stops (50, 67, 75, 80, 90, 100, 110, 125, 150, 175, 200, 250, 300), and the level to open a list of sizes, 50, 75, 90, 100, 125, 150, 175 or 200 percent with the one in use ticked, and **Reset zoom** under them. The pill is in view while the level is off 100%, on any change of zoom and when the pointer comes near that corner; at 100% it stays out of sight until then. It dims after a couple of seconds with no pointer over it and comes back to full on hover. It does not drive the HTML View, which zooms itself inside its own frame, and does not print. The right-click menu does not repeat the minus and plus; its Zoom to submenu is the same list of sizes. A book and a PDF use the same pill; see [E-books](10-ebooks.md) and [Zoom and fit](11-pdf.md#zoom-and-fit).
 
 ### Wrapping long lines in code
 
@@ -636,7 +637,7 @@ Several appearance options for Source editors and rendered code blocks live in S
 - **Tab width (columns)** (General &rsaquo; Source): how many columns a tab character occupies in Source and code editors. Accepts 1-8, default 4.
 - **Line-number gutter** (General &rsaquo; Source): Off (no line numbers), Plain (neutral gutter), Accent bar (coloured bar on the left edge over a light tint), or Filled accent (accent colour fills the gutter column with numbers on top). It is the only gutter Source has: folding is marked on the line itself, not in a column of its own.
 - **Source editor** (Appearance): optional overrides for the Source view. Five change its type and colour: Source font (falls back to the Code font if empty), Source font size in px (falls back to the Code font size if empty), Source line height as a multiplier (falls back to the Code line height if empty), Source text colour (follows the active palette if empty; syntax tokens keep their own colours), and Source line-highlight colour (follows the UI accent or the Source editor palette if empty). Six more set its layout, separate from the markdown page: Source page width (Match page width, Fixed width or Fill), Source max width (the cap in Fixed width, following the Page max width if empty), and Source padding left, right, top and bottom (a bare number is pixels, or any CSS length). Setting any field overrides only that property; the layout fields apply to the single Source view only, not Reading, Live or split.
-- **Code blocks** (Appearance): four optional fields that govern rendered code blocks in markdown: Code font, Code font weight, Code font size, and Code line height. Empty fields follow the palette or body defaults.
+- **Code blocks** (Appearance): six optional fields that govern rendered code blocks in markdown: Code background, Code font, Code font weight, Code font size, Code block indent, and Code line height. Empty fields follow the palette or body defaults.
 
 ## Keyboard shortcuts
 
@@ -646,23 +647,32 @@ Several appearance options for Source editors and rendered code blocks live in S
 | **Alt+Left / Alt+Right** | Step backward / forward through the view modes (markdown and HTML) |
 | **Alt+Up** | Open the split preview, switching to Source first if needed |
 | **Alt+Down** | Close the split |
+| **Alt+double-click** | From Reading, open Live with the cursor on the clicked word (markdown) |
 | **Ctrl+S** | Save |
 | **Ctrl+Shift+S** | Save As |
 | **Ctrl+F** | Find (all modes) |
+| **Ctrl+H** | Find with the Replace row open (Live and Source) |
+| **Enter / Shift+Enter** | Next / previous match (in the Find field) |
 | **Ctrl+G** | Go to line (a byte offset in the binary inspector) |
+| **Ctrl+Home / Ctrl+End** | Start / end of the document (editor surfaces) |
 | **Ctrl+R / F5** | Reload from disk |
 | **Ctrl+P** | Print / Save as PDF |
 | **Ctrl+Shift+P** | Print the black-and-white sheet |
 | **Ctrl+B / Ctrl+I** | Bold / italic (markdown Live and Source) |
 | **Ctrl+Shift+C / Ctrl+Shift+X** | Inline code / strikethrough (markdown Live and Source) |
+| **Ctrl+Shift+H** | Highlight (markdown Live and Source) |
 | **Ctrl+Shift+I** | Insert image (markdown Live and Source) |
 | **Ctrl+Shift+T** | Insert table (markdown Live and Source) |
 | **Ctrl+Shift+M** | Math symbol panel (markdown Live and Source) |
 | **Ctrl+Z** | Undo (all editor surfaces) |
 | **Ctrl+Y / Ctrl+Shift+Z** | Redo (all editor surfaces) |
-| **Tab / Shift+Tab** | Indent / outdent the current line (any editor line, not just list lines) |
+| **Tab / Shift+Tab** | Indent / outdent the current line (any editor line, not just list lines; two spaces in Markdown, the file's own indent step in code) |
+| **Right-click** | Spelling suggestions on a marked word (when spell check is on) |
 | **Ctrl+Alt+Left / Ctrl+Alt+Right** | Back / forward through the files this viewer has shown (mouse back/forward buttons work too) |
 | **F11** | Toggle full screen (standalone viewer window) |
 | **F1** | Open the keyboard shortcut guide (any mode; `?` also works in Reading) |
+| **Esc** | Close the open panel, popup or menu |
 | **Ctrl+mouse wheel**, **Ctrl+plus / Ctrl+minus** | Zoom |
-| **Ctrl+0** | Zoom back to 100% |
+| **Ctrl+0** | Zoom back to 100% (in a PDF, back to Fit width) |
+| **Page Up / Page Down**, **Left / Right**, **Home / End** | Page up / down, first / last page (in a PDF; see [11-pdf.md](11-pdf.md)) |
+| **Left / Right**, **Space**, **Home / End** | Turn a page, first / last page (a book in pages; see [10-ebooks.md](10-ebooks.md)) |

@@ -24,9 +24,9 @@ Click a column header to sort by it. Each click cycles through three states:
 2. Second click: descending
 3. Third click: back to unsorted (original file order)
 
-The sorted column shows an arrow indicator in its header. Sorting is smart about numbers: a column of numbers sorts numerically (thousands separators like `1,234.5` are understood), numbers sort ahead of text in a mixed column, and text sorts in natural order so `item2` comes before `item10`.
+The sorted column shows an arrow indicator in its header. Sorting is smart about numbers: a column of numbers sorts numerically (thousands separators like `1,234.5` are understood), numbers sort ahead of text in a mixed column (behind it when descending), and text sorts in natural order so `item2` comes before `item10`.
 
-Sorting is view-only. The underlying rows stay in their original file order, and that is the order written when you save. Sort, scroll, read, then save, and the file on disk is untouched in its row order. The sort is stable, so rows that compare equal keep their original relative order.
+Sorting is view-only. The underlying rows stay in their original file order, and that is the order written when you save. Sort, scroll, read, then save, and the file on disk is untouched in its row order. Ascending sorts are stable, so rows that compare equal keep their original relative order; descending reverses that too, so equal rows come out in reverse file order.
 
 ## First row as header
 
@@ -39,13 +39,13 @@ Toggling Header clears any active sort, since the row that was the header is now
 
 ### Editing the header row
 
-When Header is on, the header cells are editable. Single-clicking a header still sorts, so to edit a title you double-click it. Click another cell or click away to commit the change.
+When Header is on, the header cells are editable. Single-clicking a header still sorts, so to edit a title you double-click it or press **F2**. Press **Enter** or **Tab**, click another cell or click away to commit the change; **Esc** throws the edit away.
 
 ## Editing cells
 
-Body cells are editable in place. To start editing a cell, double-click it.
+Body cells are editable in place. To start editing a cell, double-click it, or press **Enter** or **F2**.
 
-Clicking another cell or clicking away from the cell you are editing commits the change. To discard an edit, commit it and then use Undo to restore the original value. Editing writes directly into the data, so a sort or filter applied afterwards keeps your edit, and a save reflects it.
+Clicking another cell or clicking away from the cell you are editing commits the change. **Enter** commits and moves down; **Tab** commits and moves across (**Shift+Tab** moves back). **Esc** throws the edit away. Editing writes directly into the data, so a sort or filter applied afterwards keeps your edit, and a save reflects it.
 
 ## Adding and deleting rows
 
@@ -76,7 +76,7 @@ The grid always keeps at least one column, so the last column cannot be deleted.
 
 The undo and redo buttons in the toolbar work on the grid. Hover one and its tooltip names the change it will reverse (for example, "Undo delete column").
 
-Every change to the data is undoable: cell edits, row inserts and deletes, column inserts and deletes. Undo and redo restore the data and any column widths you have set; the sort and filter you have applied stay where they are. The history holds up to 100 steps. Starting a new edit after undoing clears the redo stack, as you would expect.
+Every change to the data is undoable: cell edits, row inserts and deletes, column inserts and deletes. Undo and redo restore the data and any column widths you have set; the sort and filter you have applied stay where they are. The history holds up to 100 steps, fewer on a very large table, but never fewer than 5. Starting a new edit after undoing clears the redo stack, as you would expect.
 
 ## Filtering
 
@@ -118,9 +118,9 @@ A cell whose text is long (more than 40 characters) or contains a line break get
 
 ## Copying
 
-Right-click anywhere in the grid to open the menu. The **Copy** submenu offers four options: **Selected cells** (appears only when you have a block selected -- copies them as tab-separated text laid out as on screen), **Cell** (the value of the clicked cell), **Table as Markdown** (the current view, respecting any filter and sort, as a pipe-delimited Markdown table with pipes and newlines inside cells escaped), and **Document (CSV source)** (the raw file text). Clicking the **Copy** parent item directly copies any native text selection, or the raw source if nothing is selected. For the full list of grid menu actions see [06-context-menus.md](06-context-menus.md#csv-and-tsv-table-view).
+Right-click anywhere in the grid to open the menu. The **Copy** submenu offers four options: **Selected cells** (appears only when you have a block selected; copies them as tab-separated text laid out as on screen), **Cell** (the value of the clicked cell), **Table as Markdown** (the current view, respecting any filter and sort, as a pipe-delimited Markdown table with pipes and newlines inside cells escaped), and **Document (CSV source)** (the raw file text). Clicking the **Copy** parent item directly copies any native text selection, or the raw source if nothing is selected. For the full list of grid menu actions see [06-context-menus.md](06-context-menus.md#csv-and-tsv-table-view).
 
-Select cells by clicking one, **Shift+click** to extend a rectangle from the anchor, or **Ctrl+click** (Cmd+click on a Mac) to toggle individual cells -- unless the cell contains a web address, in which case Ctrl+click opens it in your browser instead. The copied block reads from the current view, so it matches what is on screen under any sort or filter.
+Select cells by clicking one, **Shift+click** to extend a rectangle from the anchor, or **Ctrl+click** (Cmd+click on a Mac) to toggle individual cells. If the cell contains a web address, Ctrl+click opens it in your browser instead. The copied block reads from the current view, so it matches what is on screen under any sort or filter.
 
 ## Pasting
 
@@ -137,7 +137,7 @@ Columns start in automatic layout, sized to their contents. Drag the grip on a c
 
 ## Remembered zoom
 
-Zoom a CSV table (hold **Ctrl** and turn the mouse wheel, or use the **Zoom** item in the right-click menu) and DopusWorX remembers the level for that file. Reopen the file and the grid comes back at the zoom you left it. The zoom is kept per file, so each table keeps its own level.
+Zoom a CSV table (hold **Ctrl** and turn the mouse wheel, or use the **Zoom to** item in the right-click menu) and DopusWorX remembers the level for that file. Reopen the file and the grid comes back at the zoom you left it. The zoom is kept per file, so each table keeps its own level.
 
 ## Printing
 

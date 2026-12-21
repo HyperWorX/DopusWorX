@@ -2,14 +2,16 @@
 
 DopusWorX can show a PDF in the viewer pane: its pages one under the other,
 each on a card of its own, with a page pill along the bottom, find, copying,
-links that work and printing. PDFs start off, so the first step is to turn
-them on. A link to a PDF from a note opens here whether they are on or not.
+links that work and printing. The pane shows PDFs here from the start, in
+place of Opus's own PDF preview. A link to a PDF from a note opens here
+whatever the **File types** tab says.
 
 The PDF view is read-only, so the mode tabs along the top are not shown and
 the toolbar drops everything that edits or saves text: undo, redo, wrap, the
 word count and the encoding readout. The Save menu keeps only its Print
 entries, and shows a printer in place of its caret. In front of find the
-toolbar has the zoom and a page colour button, described under
+toolbar has the fit button, **Reset zoom** while the PDF is not fitted to the
+width, and a page colour button, described under
 [Zoom and fit](#zoom-and-fit) and [Page colour](#page-colour). Its **Recent
 files** button puts recent books and PDFs first, with their titles and the
 page you left each at.
@@ -21,24 +23,34 @@ colour**, **Theme**, **Zoom to**, **Open in new window** (in the pane),
 **Print**, **View as hex**, **More settings...** and **Keyboard shortcuts...**.
 The whole menu is in [06-context-menus.md](06-context-menus.md#books-and-pdfs).
 
-## Turning PDFs on
+## PDFs in the pane
 
 Settings has a **PDF** row on the **File types** tab (`.pdf`), with a `pdf`
 marker where the Highlight Grammar picker would be. The row starts with
-**Pane** and **DOpus** off, on a fresh install and on an upgrade alike, since
-turning it on takes over the PDF preview Opus already gives you.
+**Pane** ticked and **DOpus** and **Explorer** off, on a fresh install and on
+an upgrade that has not offered the row before, so the viewer pane shows PDFs
+in DopusWorX while a double-click still opens the PDF reader you already use.
+DopusWorX does not show a PDF over 100 MB; Opus shows one in its own PDF
+viewer instead.
 
-Tick **Pane** and press **Apply file associations**, and from the next time
-Opus starts the viewer pane shows PDFs in DopusWorX in place of Opus's own PDF
-preview. That preview comes from Opus's Documents plugin, which Opus asks
-before DopusWorX, so Apply tells it to leave PDFs alone; untick **Pane** and
-Apply again and PDFs go back to it. Nothing else in that plugin changes, and a
-copy of its settings from before the first change is kept as `Docs.oxc.bak` in
-the `fileassoc-baseline` folder inside the DopusWorX settings folder
-(`%APPDATA%\HyperWorX\DopusWorX`). If the pane still shows another preview after the restart,
-the order of viewer plugins in Opus decides which one the pane uses. **DOpus**
-stays off unless you tick it as well, so a double-click still opens the PDF
-reader you already use. DopusWorX does not show a PDF over 100 MB.
+Opus's own PDF preview comes from its Documents plugin, which Opus asks before
+DopusWorX. The installer tells that plugin to leave PDFs alone, with no
+Windows prompt and nothing for you to press. Nothing else in that plugin changes,
+and a copy of its settings from before the first change is kept as
+`Docs.oxc.bak` in the `fileassoc-baseline` folder inside the DopusWorX
+settings folder (`%APPDATA%\HyperWorX\DopusWorX`). If the pane still shows
+another preview, the order of viewer plugins in Opus decides which one the
+pane uses. Uninstalling DopusWorX gives Opus its own PDF preview back.
+
+To give PDFs back to Opus, untick **Pane** and press
+**Apply file associations**; Opus restarts and shows them in its own preview
+again. Tick **Pane** and Apply again to bring them back here.
+
+If the hand-over could not be made at install, the **File types** tab says
+so above its buttons: **PDFs are ticked for Pane, but the Opus viewer pane may
+still show them in its own PDF preview.**, with the reason when DopusWorX
+knows it, and a **Show PDFs here** button. Click it and confirm, and
+DopusWorX makes the hand-over and restarts Directory Opus.
 
 Ticking **Explorer** asks Windows to open PDFs in DopusWorX too. Windows
 protects its choice of PDF app and may keep its own. When it does, Settings
@@ -77,8 +89,7 @@ page number, type another one and press Enter to go there; Escape leaves it
 as it was. **Go to page...** on the right-click menu, or **Ctrl+G**, opens the
 same page number for typing. When the PDF has its own contents (an outline), the pill has a
 contents button that opens them in a drawer, with the part you are in
-marked; click an entry to go to it. The last
-button on the pill switches between **Fit page** and **Fit width**. A hairline
+marked; click an entry to go to it. A hairline
 along the top of the pane shows how far down the file you are.
 
 The keys, the same as the **Page up / down, first / last page** row in the
@@ -94,22 +105,32 @@ or a toolbar button stays with that:
 
 ## Zoom and fit
 
-Zoom works from 50% to 300%. The toolbar has its own zoom for a PDF: minus
-and plus step through the sizes, and the figure between them shows the zoom,
-or **Fit width** or **Fit page** while the PDF is fitted to the pane, and
-opens a list with **Fit width** and **Fit page**, the sizes from 50% to 200%,
-and **Reset zoom**. Minus greys out at 50% and plus at 300%. Ctrl and the
-mouse wheel, Ctrl+plus and Ctrl+minus (on the number pad too), Ctrl+0 to go
-back to 100%, a trackpad pinch, the zoom pill at the foot of the pane and
-**Zoom to** on the right-click menu work as they do for any file, and **Zoom
-to** also has **Fit width** and **Fit page** at the top. A pinch on a touch
-screen zooms the pages too. The pages are drawn again at the new size, so type
-stays sharp rather than being stretched.
+Zoom works from 50% to 300%. For a PDF it is on the zoom pill at the bottom
+right of the pane: minus and plus step through the sizes, and the level
+between them shows the zoom, or **Fit width** or **Fit page** while the PDF is
+fitted to the pane. A click on the level opens a list with **Fit width** and
+**Fit page**, the sizes from 50% to 200%, and **Reset zoom**, the one in use
+ticked. Minus greys out at 50% and plus at 300%. The pill is in view while
+the PDF is not fitted to the width, on any change of zoom and when the
+pointer comes near that corner; at Fit width it stays out of sight until then.
 
-In a narrow pane the toolbar gives up room in three steps. Under about 520
-pixels minus and plus go; under 400 the zoom figure goes too, so Print and
-Settings stay on the bar; under 340 the whole zoom and page colour group goes.
-The right-click menu keeps all of them at any width.
+The fit button on the toolbar, ahead of the page colour button, switches
+between the two fits. It shows the fit a click would give: **Fit width**
+while the PDF is fitted to the page, **Fit page** otherwise. While the PDF is
+not fitted to the width the toolbar also has **Reset zoom**, which takes it
+back to Fit width. For a PDF, Ctrl+0 and every **Reset zoom** mean that, not
+100%.
+
+Ctrl and the mouse wheel, Ctrl+plus and Ctrl+minus (on the number pad too), a
+trackpad pinch and **Zoom to** on the right-click menu work as they do for any
+file, and **Zoom to** also has **Fit width** and **Fit page** at the top. A
+pinch on a touch screen zooms the pages too. The pages are drawn again at the
+new size, so type stays sharp rather than being stretched.
+
+In a narrow pane the toolbar gives up room in two steps. At 400 pixels or
+less the fit button and **Reset zoom** go, so Print and Settings stay on the
+bar, and the pill's list still has both; at 340 or less the page colour
+button goes too. The right-click menu keeps all of them at any width.
 
 ## Page colour
 
@@ -131,7 +152,7 @@ Pictures keep their own colours in every case, so a photograph or a scanned
 page is never shown as a negative. A PDF prints as printed unless you choose
 otherwise when you print (see [Printing](#printing)).
 
-The half-filled circle beside the zoom on the toolbar opens a panel of the
+The half-filled circle on the toolbar opens a panel of the
 same colours as round swatches, each showing the page with **Aa** in its ink
 (**As printed** shows a printer), the one in use ringed, so the page can
 change colour while you read, at the place you are; a pick is saved as this

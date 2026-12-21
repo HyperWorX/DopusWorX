@@ -66,7 +66,7 @@ they open into.
 | HTML | `.html` `.htm` (the MIME and Source highlighter also recognise `.xhtml`) |
 | CSV / TSV grid | `.csv` `.tsv` |
 | E-book | `.epub` |
-| PDF | `.pdf`, not claimed until you turn it on in the File types panel ([11-pdf.md](11-pdf.md)) |
+| PDF | `.pdf`, on for the pane from the start, in place of Opus's own PDF preview; untick it in the File types panel to give PDFs back to Opus ([11-pdf.md](11-pdf.md)) |
 | Binary (hex inspector) | `.bin` `.dat` `.exe` `.dll` `.so` `.dylib` `.o` `.obj` `.sys` `.class` `.pyc` `.wasm` `.img` `.iso` `.db` `.ttf` `.otf` |
 | Source code | everything in the language table below, plus `.json` `.xml` `.txt` `.log` |
 
@@ -119,7 +119,7 @@ and a styled box that could still reach past its own edges is clipped to the
 page.
 
 A link to a local file opens in DopusWorX if DopusWorX can show it, and that
-includes a PDF while the PDF type is still off in File types. Otherwise an ordinary
+includes a PDF while the PDF row is unticked in File types. Otherwise an ordinary
 document opens in its own program, and anything else (a program, a script, a
 shortcut) is never run: it is shown selected in its folder in Opus. Ctrl+click
 opens a link in a new viewer window, and right-clicking a link to a file gives
@@ -256,11 +256,12 @@ typically minified output or single-line JSON) is not run through the live edito
 which would stall on it. It falls back to a static, read-only view, shown as raw
 text with a note that highlighting and editing are off. The note offers two ways out:
 
-- **Format** (for file types DopusWorX can pretty-print, which is JSON today) adds the
+- **Format** (for file types DopusWorX can pretty-print: JSON, JSONC, JSON5,
+  JavaScript, JSX, TypeScript, TSX, CSS, SCSS, LESS, HTML and YAML) adds the
   line breaks back, turning the one-line blob into a normal readable, highlighted,
   editable file. It is an ordinary edit: the file is marked dirty and nothing is
   written to disk until you save. The same action is on the right-click menu as
-  **Format document** for any JSON file, minified or not.
+  **Format document** for any of those files, minified or not.
 - **Show anyway** loads the raw text into the editor regardless, if you just need
   to make a quick change without reformatting.
 
@@ -298,7 +299,10 @@ HTML files have two modes:
   from the file's folder. Unsaved edits render the live buffer with an injected
   base URL so relative resources still resolve. The sandbox runs scripts in an
   opaque origin with no access to DopusWorX, your profile, cookies or storage,
-  and blocks top navigation, popups and form submission. A web or mail link in
+  and blocks top navigation, popups and form submission. If you turn on **Allow
+  HTML local storage** (General tab, under **Advanced**; off by default), pages
+  get their own local origin so their storage works; they still cannot reach
+  DopusWorX. A web or mail link in
   the page opens in your browser or mail program when you click it, one address
   per click; the page's own scripts cannot open anything by themselves. When a
   page tries to go to a site on its own, it stays where it is and a notice names
@@ -333,11 +337,13 @@ no mode tabs and there is no Source view. An e-book opens on its title page and
 reads a page at a time, with a contents list, a chapter pill and footnotes; see
 [10-ebooks.md](10-ebooks.md). A PDF shows its pages one under the other, with
 a page pill, a contents list, find, zoom and printing; see
-[11-pdf.md](11-pdf.md). The PDF type is off until you turn it on in the File
-types panel (see [Turning PDFs on](11-pdf.md#turning-pdfs-on)). DopusWorX does
+[11-pdf.md](11-pdf.md). The PDF type is on for the pane from the start, in
+place of Opus's own PDF preview, and the File types panel can give PDFs back
+to Opus (see [PDFs in the pane](11-pdf.md#pdfs-in-the-pane)). DopusWorX does
 not show a PDF over 100 MB, so a link to one opens it with its own program.
-While the binary inspector is on, **View as hex** on the right-click menu shows
-either kind as bytes.
+The same 100 MB limit applies to every file, not only PDFs. While the binary
+inspector is on, **View as hex** on the right-click menu shows either kind as
+bytes.
 
 ## JSON, plain text, logs and other kinds
 
@@ -367,9 +373,10 @@ language), each with three checkboxes:
   Double-click is left alone, so a script still runs on double-click. A newly
   added type takes effect after an Opus restart. On the PDF row this takes over
   from the PDF preview Opus gives you itself: Opus's Documents plugin is asked
-  before DopusWorX, so Apply file associations tells it to leave PDFs alone,
-  and unticking Pane and applying again hands PDFs back to it. See
-  [Turning PDFs on](11-pdf.md#turning-pdfs-on).
+  before DopusWorX, so the installer tells it to leave PDFs alone, and
+  unticking Pane and pressing Apply file associations hands PDFs back to it.
+  See
+  [PDFs in the pane](11-pdf.md#pdfs-in-the-pane).
 - **DOpus**: Pane, plus double-clicking the file inside Directory Opus opens it
   in the DopusWorX windowed viewer (no registry change).
 - **Explorer**: DOpus, plus a Windows association so double-clicking the file in
@@ -392,7 +399,7 @@ Pick a **language** (Python, YAML, C++, and the rest) and you change the syntax
 colouring only. The file still opens in the source view; `.tpl` as C++ just means
 C++ colours.
 
-Pick a **view** (Markdown, HTML, CSV / TSV or Binary, which sit among the
+Pick a **view** (Markdown, HTML, CSV or Binary, which sit among the
 languages in alphabetical order) and you change how the file is presented.
 Setting Plain text to Markdown
 makes `.txt`, `.text` and `.log` open as Markdown documents with Reading, Live
@@ -467,10 +474,11 @@ In short: change a grammar and press Apply; change a column or add a type and
 press Apply file associations.
 
 Apply file associations first shows what it is about to do and waits for you to
-confirm. It then asks for administrator rights, and because applying restarts
-the Opus integration, Directory Opus closes to apply and restarts on its own, so
-finish what you are doing first. Refuse the administrator prompt and nothing
-changes; Settings says the run was cancelled. Anything Windows refused is
+confirm. It asks for administrator rights only when an **Explorer** box is
+ticked or has just been unticked, since only the Windows association needs
+them. Because applying restarts the Opus integration, Directory Opus closes to
+apply and restarts on its own, so finish what you are doing first. Refuse the
+administrator prompt and nothing changes; Settings says the run was cancelled. Anything Windows refused is
 named in the log in your DopusWorX settings folder.
 
 Both registry-touching actions are reversible. The first time DopusWorX touches
@@ -483,19 +491,17 @@ The handled-extension list lives in `settings.json` under `fileAssociations`. Fo
 `;`-separated keys hold the extension lists (`handledExts`, `dblClickOpusExts`,
 `dblClickWinExts` and `customExts`), and a fifth key, `langOverrides`, carries the
 Highlight Grammar mappings. When the four extension-list keys are empty the
-settings panel seeds every type with the Pane column ticked, except PDF, which
-starts off. The DOpus column (in-Opus double-click) is also
+settings panel seeds every type with the Pane column ticked. The DOpus column (in-Opus double-click) is also
 ticked by default for every type that cannot execute on double-click. Scripts
-(`.bat`, `.cmd`, `.ps1`, `.py`, `.rb`, `.pl`, `.js`, `.vbs`, `.ahk`),
-MATLAB/Mathematica files (`.m`, `.nb`, `.wl`, `.wls`), e-books (`.epub`), and
-binary types all default to Pane preview only, while document types (Markdown,
-HTML, CSV, JSON, source code) get both Pane and DOpus ticked. E-books sit with
-the Pane-only group so a double-click stays with whatever reader is already
-set up for them. PDF starts with both Pane and DOpus off, on a fresh install
-and on an upgrade alike, because ticking Pane takes over the PDF preview Opus
-already gives you; once you tick Pane, DOpus still stays off unless you tick
-it as well, so a double-click keeps your PDF reader. See
-[11-pdf.md](11-pdf.md#turning-pdfs-on). Until you press Apply file
+(`.bat`, `.cmd`, `.ps1`, `.psm1`, `.sh`, `.bash`, `.zsh`, `.py`, `.rb`, `.pl`,
+`.lua`, `.js`, `.mjs`, `.cjs`, `.vbs`, `.ahk`),
+MATLAB/Mathematica files (`.m`, `.nb`, `.wl`, `.wls`), e-books (`.epub`),
+PDFs (`.pdf`) and binary types all default to Pane preview only, while
+document types (Markdown, HTML, CSV, JSON, source code) get both Pane and
+DOpus ticked. E-books and PDFs sit with the Pane-only group so a double-click
+stays with whatever reader is already set up for them. The installer hands
+the pane's PDFs from Opus's own preview to DopusWorX by itself; see
+[11-pdf.md](11-pdf.md#pdfs-in-the-pane). Until you press Apply file
 associations, the native C++ viewer falls back to a smaller compiled-in default
 set: most of the Handled extensions table, but none of the Binary types and not
 the rarer source extensions (`.hh`, `.pm`, and the MATLAB/Mathematica group).
@@ -504,8 +510,8 @@ follows them from then on. On an install whose saved settings carry the record o
 panel has already offered, a type added by a later version (such as
 `.epub` once EPUB support is added) is merged into the pane's handled
 list the next time Directory Opus loads the plugin, so a book previews
-without a visit to Settings. PDF is never merged this way; it waits for you to
-turn it on. On an install whose saved settings predate
+without a visit to Settings, and `.pdf` the same way. On an install whose
+saved settings predate
 that record, nothing is merged: the type takes effect only once you tick
 **Pane** on its row and press **Apply file associations**. Opus and
 Explorer double-click handlers always need a tick on the DOpus or
@@ -525,13 +531,15 @@ markdown and declines the rest.
 DopusWorX registers with Directory Opus under a fixed plugin GUID
 (`{74A3AE1F-C55E-4DAF-9107-F93E3A322CD8}`).
 
-Opus copies a plugin's handled-extension list into a fixed-size buffer (measured
-at 260 characters) that is far too small to hold every type DopusWorX supports,
+Opus copies a plugin's handled-extension list into a fixed-size buffer (its size
+depends on the Opus version: 260 characters through 13.24, 1024 measured on
+13.25) that can be too small to hold every type DopusWorX supports,
 and silently truncates the overflow. DopusWorX works around that by claiming
 types through two channels at once:
 
-- The **advertised extension list** it hands Opus is reordered so the
-  highest-value types (Markdown, HTML, CSV / TSV, JSON, text) always lead and
+- The **advertised extension list** it hands Opus is reordered so your own
+  custom types come first, then the highest-value built-in types (Markdown,
+  HTML, CSV / TSV, JSON, XML, YAML, TOML, INI / conf, text and logs), and these
   survive the truncation. This is an explicit claim, evaluated in Opus's first
   pass *ahead* of the built-in text viewer, which is what lets DopusWorX override
   the built-ins for those types.
@@ -539,8 +547,8 @@ types through two channels at once:
   additionally offers it every file and the plugin answers yes / no per file by
   matching the name's extension against its full in-code set (your `handledExts`
   setting, or the compiled default). This second channel claims every handled
-  type the 260-character buffer dropped, plus any custom types you add, so
-  nothing is lost to truncation.
+  type the buffer dropped, plus any custom types you add, so nothing is lost to
+  truncation.
 
 DopusWorX is deliberately **not** a catch-all viewer. A catch-all plugin is
 "called last" by the SDK, so Opus would only reach it after the built-in text
@@ -580,5 +588,6 @@ encoding is remembered so a save round-trips it, including whether a UTF-8 file
 had a BOM, and **line endings (LF / CRLF) are preserved on save**.
 
 The top toolbar shows the open file's detected encoding and dominant line ending
-(for example, "UTF-8 · LF") for every file type; hovering it shows the full
-detail as a tooltip. The readout updates on each file load.
+(for example, "UTF-8 · LF") for every file type except e-books and PDFs;
+hovering it shows the full detail as a tooltip. The readout updates on each file
+load.
