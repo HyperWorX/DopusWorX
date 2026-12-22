@@ -6,7 +6,7 @@
 
 <p align="center"><img src="img/hero-anim.gif" alt="DopusWorX in action" width="720"></p>
 
-<p align="center">Windows x64 &nbsp;·&nbsp; needs the Microsoft Edge WebView2 runtime &nbsp;·&nbsp; proprietary, © 2026 HyperWorX</p>
+<p align="center">Windows x64 &nbsp;·&nbsp; needs the Microsoft Edge WebView2 runtime &nbsp;·&nbsp; proprietary, © 2027 HyperWorX</p>
 
 <p align="center"><a href="https://github.com/HyperWorX/DopusWorX/releases/latest"><img src="https://img.shields.io/github/v/release/HyperWorX/DopusWorX?label=release" alt="Latest release"></a> <a href="https://github.com/HyperWorX/DopusWorX/releases"><img src="https://img.shields.io/github/downloads/HyperWorX/DopusWorX/total" alt="Downloads"></a> <a href="https://github.com/HyperWorX/DopusWorX/stargazers"><img src="https://img.shields.io/github/stars/HyperWorX/DopusWorX?style=flat" alt="Stars"></a></p>
 
@@ -187,7 +187,7 @@ DopusWorX is a native C++ viewer DLL built against the Directory Opus plugin SDK
 
 ## Licence
 
-Proprietary. Copyright © 2026 HyperWorX. All rights reserved. See
+Proprietary. Copyright © 2027 HyperWorX. All rights reserved. See
 [LICENSE](LICENSE).
 
 Directory Opus is a trademark of GP Software. DopusWorX is an independent plugin,
