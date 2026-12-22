@@ -65,7 +65,7 @@ These are the items you can see, roughly top to bottom. Not all show at once.
   - **Black and white...** The same document on a plain sheet with none of the palette on it. Rules, borders, ticks and underlines are all still drawn, and a code listing keeps its highlighting in weight and slope. **Ctrl+Shift+P** goes straight to it without the menu.
 - **View as hex.** On a saved file, while **Enable the binary inspector** is on (it is by default). Opens the file in the hex inspector so you can see its raw bytes. See [09-binary-inspector.md](09-binary-inspector.md).
 - **Select all.** Present everywhere but a PDF. Selects the document text in the live surface.
-- **Zoom to.** Always present outside the HTML View (which zooms itself inside its own frame). It opens a submenu of fixed sizes, 50, 75, 90, 100, 125, 150, 175 and 200 percent, plus **Reset zoom**, with the size in use ticked. In a PDF it also has **Fit width** and **Fit page** at the top. It is the same list the level on the zoom pill opens; the pill's minus and plus are not repeated in the menu.
+- **Zoom to.** Always present outside the HTML View (which zooms itself inside its own frame). It opens a submenu of fixed sizes, 50, 75, 90, 100, 125, 150, 175 and 200 percent, plus **Reset zoom**, with the size in use ticked. In a book or a PDF it also has **Fit width** and **Fit page** at the top. It is the same list the level on the zoom pill opens; the pill's minus and plus are not repeated in the menu.
 - **Keyboard shortcuts…** Always present. Opens an overlay listing every shortcut, grouped by area. F1 opens the same guide in any mode; ? opens it in Reading. Close with Escape, the × button, or a backdrop click.
 
 #### How the menu shifts by mode
@@ -93,7 +93,7 @@ A book and a PDF share one menu, in this order. Anything that cannot work for th
 - **Go to page…** (a PDF) asks for a page number, the same as Ctrl+G. **Go to chapter** (a book) lists the chapters, with the one you are reading ticked; pick one to go to it.
 - **Pages** (a book): **Two pages**, **One page** or **One long page**, the same choice as the Pages row in Settings.
 - **Page colour** and **Theme**, the same choices as the page colour button on the toolbar (see [10-ebooks.md](10-ebooks.md) and [11-pdf.md](11-pdf.md)). **Palette** is the colours of the rest of the app; the theme is **Auto** (follow Opus), **Light** or **Dark**, and is greyed while a named palette sets it.
-- **Zoom to**, with the size in use ticked, and for a PDF **Fit width** and **Fit page**.
+- **Zoom to**, with the size in use ticked, and **Fit width** and **Fit page** at the top.
 - **Open in new window** opens the file in its own viewer window at the place you are reading. In the preview pane only.
 - **Open with its program** opens the file in the program Windows has for it, and **Show in Opus** shows it selected in its folder.
 - **Recent books and PDFs**, the books and PDFs on the toolbar's Recent list, with their titles and where you left them.

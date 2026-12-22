@@ -10,13 +10,20 @@ The book view is read-only, so the mode tabs along the top are not shown. EPUB
 2 and EPUB 3 both work.
 
 Zoom for a book is on the zoom pill at the bottom right of the pane: minus,
-the zoom level and plus. A click on the level opens a list of sizes, the one
-in use ticked, and **Reset zoom**. The pill is in view while the book is
-zoomed, on any change of zoom and when the pointer comes near that corner; at
-100% it stays out of sight until then. Ctrl+plus, Ctrl+minus and Ctrl+0 zoom
-as well. While the book is not at 100% the toolbar has a **Reset zoom**
-button, which takes it back, as Ctrl+0 does. The half-filled circle on the
-toolbar opens a panel in the toolbar's own colours:
+the zoom level and plus. A click on the level opens a list: **Fit width** and
+**Fit page**, then the sizes, the one in use ticked, and **Reset zoom**.
+**Fit width** makes the page, or the two-page opening, as wide as the pane;
+the line keeps the length set in Settings and the type grows to suit. Where
+the page already takes the pane, as in a narrow pane, it stays at 100%.
+**Fit page** is the page as set in Settings, whole in the pane. A fit holds
+when the pane changes size or a Books setting changes the page's width, and
+the pill reads its name; any other zoom ends it, and the next book opens at
+100% with no fit. The pill is in view while the book is zoomed or fitted, on
+any change of zoom and when the pointer comes near that corner; at 100% it
+stays out of sight until then. Ctrl+plus, Ctrl+minus and Ctrl+0 zoom as
+well. While the book is not at 100%, or a fit is on, the toolbar has a
+**Reset zoom** button, which takes it back, as Ctrl+0 does. The half-filled
+circle on the toolbar opens a panel in the toolbar's own colours:
 **Page colour**, the same six as the setting below as round swatches showing
 each page with **Aa** in its ink (**Palette** is the colours of the rest of
 the app), and **Theme**, a switch of three: **Auto**, which follows Opus,
