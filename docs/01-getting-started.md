@@ -47,6 +47,10 @@
    **Check for updates** button and an **Install update** button, which stays
    greyed out until a check finds a newer release. Click it and DopusWorX downloads, verifies, and
    installs the update for you, so you do not need to download and run the installer yourself.
+   After them, **What's new in this version** shows the latest release's notes in a box
+   in this window, so you can read what changed after updating without going to the
+   release page. On the latest version the box has the notes, **Release page** and
+   **Close**; when a newer version is out it is the usual box, with the button to install it.
    DopusWorX also checks for a new release on its own shortly after it starts. When one is
    waiting it puts a small dot on the **About** tab and shows a slim notice at the top of
    Settings the first time; dismiss the notice and it stays gone for that version. Installing
